@@ -1,27 +1,16 @@
-
 package Model;
 
 public class Estabelecimento {
 
     private long id;
+    private String cnpj;
     private String nomeFantasia;
     private String razaoSocial;
     private String telefone;
     private String descricao;
     private boolean aberto;
-    private String[] categoria = {"Lanchonete", 
-                                  "Marmitaria", 
-                                  "Pizzaria", 
-                                  "Hamburgueria", 
-                                  "Doceria", 
-                                  "Padaria", 
-                                  "Cafeteria", 
-                                  "Acaiteria", 
-                                  "Churrascaria", 
-                                  "Japonesa", 
-                                  "FOOD TRUCK",
-                                  "Outro"};
-    
+    private CategoriaEstabelecimento categoria;
+
     public long getId() {
         return id;
     }
@@ -44,10 +33,6 @@ public class Estabelecimento {
 
     public boolean isAberto() {
         return aberto;
-    }
-
-    public String[] getCategoria() {
-        return categoria;
     }
 
     public void setId(long id) {
@@ -74,12 +59,20 @@ public class Estabelecimento {
         this.aberto = aberto;
     }
 
-    public void setCategoria(String[] categoria) {
+    public String getCnpj () {return cnpj;}
+
+    public void setCnpj (String cnpj) {this.cnpj = cnpj;}
+
+    public CategoriaEstabelecimento getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(CategoriaEstabelecimento categoria) {
         this.categoria = categoria;
     }
 
-    
-    public void Estabelecimento (long id, String nomeFantasia,String razaoSocial, String telefone, String descricao, boolean aberto, String[] categoria) {
+
+    public Estabelecimento (long id, String nomeFantasia, String razaoSocial, String telefone, String descricao, boolean aberto, CategoriaEstabelecimento categoria, String cnpj) {
 
         this.id = id;
         this.nomeFantasia = nomeFantasia;
@@ -88,6 +81,7 @@ public class Estabelecimento {
         this.descricao = descricao;
         this.aberto = aberto;
         this.categoria = categoria;
+        this.cnpj = cnpj;
     }
     
     

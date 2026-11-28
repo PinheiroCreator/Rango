@@ -5,11 +5,11 @@ import java.lang.Exception;
 import java.lang.*;
 import java.sql.*; // import de interface para a comunicação com o banco de dados
 
-public class UsuarioDAO implements IUsuarioCRUD {
+public class ClienteDAO implements IClienteCRUD {
 
     private Connection conexao = null;
 
-    public UsuarioDAO() throws Exception {
+    public ClienteDAO() throws Exception {
 
         try {
             conexao = conexaoBD.getConexao();

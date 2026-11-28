@@ -2,8 +2,6 @@
 package Model;
 
 
-import Persistencia.IUsuarioCRUD;
-
 public class Usuario {
     
     private long id; 

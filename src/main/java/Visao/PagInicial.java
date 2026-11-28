@@ -116,7 +116,7 @@ public class PagInicial extends javax.swing.JFrame {
                 .addComponent(Restaurantes)
                 .addGap(18, 18, 18)
                 .addComponent(SobreNos)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 139, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 136, Short.MAX_VALUE)
                 .addComponent(bntEmpresa)
                 .addGap(18, 18, 18)
                 .addComponent(bntCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -313,7 +313,7 @@ public class PagInicial extends javax.swing.JFrame {
         panelRango1.setLayout(panelRango1Layout);
         panelRango1Layout.setHorizontalGroup(
             panelRango1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 913, Short.MAX_VALUE)
+            .addGap(0, 910, Short.MAX_VALUE)
         );
         panelRango1Layout.setVerticalGroup(
             panelRango1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
