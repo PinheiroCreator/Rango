@@ -1,4 +1,4 @@
-package componentes;
+package components;
 
 import java.awt.Graphics;
 import java.awt.Graphics2D;

@@ -1,4 +1,4 @@
-package componentes;
+package components;
 
 import java.awt.Dimension;
 import java.awt.Graphics;

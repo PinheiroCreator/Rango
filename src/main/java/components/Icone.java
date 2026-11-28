@@ -1,4 +1,4 @@
-package componentes;
+package components;
 
 import java.awt.BasicStroke;
 import java.awt.Graphics;
