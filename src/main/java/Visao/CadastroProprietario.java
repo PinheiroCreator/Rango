@@ -5,6 +5,7 @@
 package Visao;
 
 import Model.CategoriaEstabelecimento;
+import Model.CategoriaEstabelecimento;
 import Controle.EstabelecimentoControle;
 import Persistencia.IEstabelecimentoCRUD;
 import Persistencia.EstabelecimentoDAO;
@@ -21,7 +22,10 @@ public class CadastroProprietario extends javax.swing.JFrame {
     /**
      * Creates new form CadastroProprietario
      */
+    private EstabelecimentoControle estabelecimentoControle;
+
     public CadastroProprietario() {
+
         initComponents();
     }
 
@@ -283,15 +287,28 @@ public class CadastroProprietario extends javax.swing.JFrame {
 
     private void BTNSalvarProprietarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNSalvarProprietarioActionPerformed
 
-        String categoria = (String) CBXCategoria.getSelectedItem();
+            try {
+                String categoria = (String) CBXCategoria.getSelectedItem();
 
-        try {
-            EstabelecimentoControle.incluirEstabelecimento(TXTFCnpj.getText(), TXTFRazaoSocial.getText(), TXTFNomeFantasia.getText(), TXTFTelefone.getText());
-            this.limparTela();
-        } catch (Exception erro) {
-            JOptionPane.showMessageDialog(rootPane, erro.getMessage());
+                estabelecimentoControle.incluirEstabelecimento(
+                        TXTFCnpj.getText(),
+                        TXTFNomeFantasia.getText(),
+                        TXTFRazaoSocial.getText(),
+                        TXTFTelefone.getText(),
+                        "",
+                        categoria,
+                        false
+                );
+
+                JOptionPane.showMessageDialog(rootPane,
+                        "Estabelecimento cadastrado com sucesso!");
+
+                this.limparTela();
+
+            } catch (Exception erro) {
+                JOptionPane.showMessageDialog(rootPane, erro.getMessage());
+            }
         }
-    }
 
     /**
      * @param args the command line arguments
