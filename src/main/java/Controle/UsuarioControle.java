@@ -18,7 +18,12 @@ public class UsuarioControle {
         crud.incluir(new Usuario(0, cpf.trim(), nome.trim(), email.trim(), telefone.trim()));
     }
 
-    private void validarCliente(String cpf, String nome, String telefone, String email) {
+    public boolean emailCadastrado(String email) throws Exception {
+        validarEmail(email);
+        return crud.existeEmail(email.trim());
+    }
+
+    private void validarCliente(String nome, String cpf, String email, String telefone) {
 
         if (cpf == null || cpf.trim().isEmpty()) {
             throw new IllegalArgumentException("Informe o cpf.");
@@ -31,8 +36,15 @@ public class UsuarioControle {
             throw new IllegalArgumentException("Informe o Telefone.");
         }
 
-        if (email == null || !email.contains("@")) {
-            throw new IllegalArgumentException("Informe o email.");
+        validarEmail(email);
+    }
+
+    private void validarEmail(String email) {
+        String endereco = email == null ? "" : email.trim();
+        int arroba = endereco.indexOf('@');
+        if (arroba <= 0 || arroba != endereco.lastIndexOf('@') || arroba == endereco.length() - 1
+                || endereco.contains(" ")) {
+            throw new IllegalArgumentException("Informe um e-mail válido.");
         }
     }
 }

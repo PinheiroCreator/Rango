@@ -90,7 +90,10 @@ public class Endereco {
         this.complemento = complemento;
     }
 
-    public void Endereco (long id, String rua, String numero, String bairro, String cidade, String estado, String cep, String complemento) {
+    public Endereco() {
+    }
+
+    public Endereco(long id, String rua, String numero, String bairro, String cidade, String estado, String cep, String complemento) {
 
         this.id = id;
         this.rua = rua;

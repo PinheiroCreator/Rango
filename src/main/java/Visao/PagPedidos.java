@@ -9,7 +9,7 @@ package Visao;
  * @author beatriz
  */
 public class PagPedidos extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PagPedidos.class.getName());
 
     /**
@@ -17,6 +17,10 @@ public class PagPedidos extends javax.swing.JFrame {
      */
     public PagPedidos() {
         initComponents();
+        EstiloRanGO.cabecalho(jPanel2, RanGo);
+        EstiloRanGO.botao(bntEmpresa, false);
+        EstiloRanGO.botao(bntCliente, false);
+        pack();
     }
 
     /**
@@ -34,9 +38,9 @@ public class PagPedidos extends javax.swing.JFrame {
         RanGo = new javax.swing.JLabel();
         bntEmpresa = new javax.swing.JButton();
         bntCliente = new javax.swing.JButton();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
+        btnPaginaInicial = new javax.swing.JButton();
+        btnRestaurantes = new javax.swing.JButton();
+        btnSobreNos = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
         jButton3 = new javax.swing.JButton();
@@ -50,7 +54,7 @@ public class PagPedidos extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         foto1 = new components.Foto();
         estrelas1 = new components.Estrelas();
-        jLabel8 = new javax.swing.JLabel();
+        btnHanna = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
@@ -76,7 +80,7 @@ public class PagPedidos extends javax.swing.JFrame {
         jLabel21 = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
         estrelas5 = new components.Estrelas();
-        jLabel13 = new javax.swing.JLabel();
+        btnSaturno = new javax.swing.JButton();
         foto2 = new components.Foto();
         jLabel25 = new javax.swing.JLabel();
         jLabel26 = new javax.swing.JLabel();
@@ -94,6 +98,7 @@ public class PagPedidos extends javax.swing.JFrame {
         jButton4.setText("jButton4");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Restaurantes | RanGO");
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -108,15 +113,29 @@ public class PagPedidos extends javax.swing.JFrame {
         bntEmpresa.addActionListener(this::bntEmpresaActionPerformed);
 
         bntCliente.setBackground(new java.awt.Color(0, 153, 0));
-        bntCliente.setText("Cliente");
+        bntCliente.setText("Entrar");
+        bntCliente.addActionListener(this::bntClienteActionPerformed);
 
-        jLabel5.setBackground(new java.awt.Color(0, 51, 0));
-        jLabel5.setText("Página Inicial");
+        btnPaginaInicial.setForeground(new java.awt.Color(255, 255, 255));
+        btnPaginaInicial.setText("Página Inicial");
+        btnPaginaInicial.setBorderPainted(false);
+        btnPaginaInicial.setContentAreaFilled(false);
+        btnPaginaInicial.setMargin(new java.awt.Insets(4, 6, 4, 6));
+        btnPaginaInicial.addActionListener(this::btnPaginaInicialActionPerformed);
 
-        jLabel6.setBackground(new java.awt.Color(0, 51, 0));
-        jLabel6.setText("Restaurantes");
+        btnRestaurantes.setForeground(new java.awt.Color(255, 255, 255));
+        btnRestaurantes.setText("Restaurantes");
+        btnRestaurantes.setBorderPainted(false);
+        btnRestaurantes.setContentAreaFilled(false);
+        btnRestaurantes.setMargin(new java.awt.Insets(4, 6, 4, 6));
+        btnRestaurantes.addActionListener(this::btnRestaurantesActionPerformed);
 
-        jLabel7.setText("Sobre Nós");
+        btnSobreNos.setForeground(new java.awt.Color(255, 255, 255));
+        btnSobreNos.setText("Sobre Nós");
+        btnSobreNos.setBorderPainted(false);
+        btnSobreNos.setContentAreaFilled(false);
+        btnSobreNos.setMargin(new java.awt.Insets(4, 6, 4, 6));
+        btnSobreNos.addActionListener(this::btnSobreNosActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -126,11 +145,11 @@ public class PagPedidos extends javax.swing.JFrame {
                 .addGap(54, 54, 54)
                 .addComponent(RanGo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel5)
+                .addComponent(btnPaginaInicial)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel6)
+                .addComponent(btnRestaurantes)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel7)
+                .addComponent(btnSobreNos)
                 .addGap(28, 28, 28)
                 .addComponent(bntEmpresa)
                 .addGap(18, 18, 18)
@@ -145,9 +164,9 @@ public class PagPedidos extends javax.swing.JFrame {
                     .addComponent(RanGo)
                     .addComponent(bntEmpresa, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(bntCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel7))
+                    .addComponent(btnPaginaInicial)
+                    .addComponent(btnRestaurantes)
+                    .addComponent(btnSobreNos))
                 .addContainerGap(35, Short.MAX_VALUE))
         );
 
@@ -239,9 +258,10 @@ public class PagPedidos extends javax.swing.JFrame {
             .addGap(0, 16, Short.MAX_VALUE)
         );
 
-        jLabel8.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel8.setText("Hanna Sushi");
+        btnHanna.setBackground(new java.awt.Color(255, 255, 255));
+        btnHanna.setForeground(new java.awt.Color(0, 0, 0));
+        btnHanna.setText("Hanna Sushi");
+        btnHanna.addActionListener(this::btnHannaActionPerformed);
 
         jLabel9.setForeground(new java.awt.Color(153, 153, 153));
         jLabel9.setText("4.5 (389) · Japonesa");
@@ -269,7 +289,7 @@ public class PagPedidos extends javax.swing.JFrame {
                         .addComponent(jLabel15)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel16))
-                    .addComponent(jLabel8))
+                    .addComponent(btnHanna))
                 .addContainerGap(50, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -279,7 +299,7 @@ public class PagPedidos extends javax.swing.JFrame {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(foto1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jLabel8)
+                        .addComponent(btnHanna)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel15)
@@ -329,10 +349,10 @@ public class PagPedidos extends javax.swing.JFrame {
         jLabel22.setText("4.6 (1027) · Lanches");
 
         jLabel23.setForeground(new java.awt.Color(153, 153, 153));
-        jLabel23.setText("30-40 min · ");
 
-        jLabel24.setForeground(new java.awt.Color(0, 153, 0));
-        jLabel24.setText("Frete grátis");
+
+        jLabel24.setForeground(new java.awt.Color(161, 40, 34));
+        jLabel24.setText("Fechado");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -413,8 +433,8 @@ public class PagPedidos extends javax.swing.JFrame {
             .addGap(0, 53, Short.MAX_VALUE)
         );
 
-        jLabel17.setForeground(new java.awt.Color(153, 153, 153));
-        jLabel17.setText("40-55 min · R$ 5,99");
+        jLabel17.setForeground(new java.awt.Color(161, 40, 34));
+        jLabel17.setText("Fechado");
 
         jLabel18.setForeground(new java.awt.Color(153, 153, 153));
         jLabel18.setText("4.7 (240) · Massas");
@@ -493,10 +513,10 @@ public class PagPedidos extends javax.swing.JFrame {
         jLabel19.setText("4.8 (287) · Mais pedidos");
 
         jLabel20.setForeground(new java.awt.Color(153, 153, 153));
-        jLabel20.setText("30-45 min · ");
 
-        jLabel21.setForeground(new java.awt.Color(0, 153, 0));
-        jLabel21.setText("Frete grátis");
+
+        jLabel21.setForeground(new java.awt.Color(161, 40, 34));
+        jLabel21.setText("Fechado");
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
         jPanel9.setLayout(jPanel9Layout);
@@ -551,9 +571,10 @@ public class PagPedidos extends javax.swing.JFrame {
             .addGap(0, 11, Short.MAX_VALUE)
         );
 
-        jLabel13.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel13.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel13.setText("Pizzaria Saturno");
+        btnSaturno.setBackground(new java.awt.Color(255, 255, 255));
+        btnSaturno.setForeground(new java.awt.Color(0, 0, 0));
+        btnSaturno.setText("Pizzaria Saturno");
+        btnSaturno.addActionListener(this::btnSaturnoActionPerformed);
 
         foto2.setImagem("pizzaria.png");
         foto2.setRaio(-1);
@@ -591,7 +612,7 @@ public class PagPedidos extends javax.swing.JFrame {
                         .addComponent(jLabel26)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel27))
-                    .addComponent(jLabel13)
+                    .addComponent(btnSaturno)
                     .addGroup(jPanel10Layout.createSequentialGroup()
                         .addComponent(estrelas5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -607,7 +628,7 @@ public class PagPedidos extends javax.swing.JFrame {
                         .addComponent(foto2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel10Layout.createSequentialGroup()
                         .addGap(14, 14, 14)
-                        .addComponent(jLabel13)
+                        .addComponent(btnSaturno)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel26)
@@ -654,10 +675,10 @@ public class PagPedidos extends javax.swing.JFrame {
         );
 
         jLabel28.setForeground(new java.awt.Color(153, 153, 153));
-        jLabel28.setText("30-45 min · ");
 
-        jLabel29.setForeground(new java.awt.Color(0, 153, 0));
-        jLabel29.setText("Frete grátis");
+
+        jLabel29.setForeground(new java.awt.Color(161, 40, 34));
+        jLabel29.setText("Fechado");
 
         jLabel30.setForeground(new java.awt.Color(153, 153, 153));
         jLabel30.setText("4.9 (381) · Hambúrguer");
@@ -813,6 +834,42 @@ public class PagPedidos extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnPaginaInicialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaInicialActionPerformed
+        PagInicial.abrir();
+    }//GEN-LAST:event_btnPaginaInicialActionPerformed
+
+    private void btnRestaurantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRestaurantesActionPerformed
+        PagPedidos.abrir();
+    }//GEN-LAST:event_btnRestaurantesActionPerformed
+
+    private void btnSobreNosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSobreNosActionPerformed
+        PagInicial.mostrarSobreNos(this);
+    }//GEN-LAST:event_btnSobreNosActionPerformed
+
+    static void abrir() {
+        for (java.awt.Frame janela : java.awt.Frame.getFrames()) {
+            if (janela instanceof PagPedidos && janela.isDisplayable()) {
+                janela.setState(java.awt.Frame.NORMAL);
+                janela.setVisible(true);
+                janela.toFront();
+                return;
+            }
+        }
+        new PagPedidos().setVisible(true);
+    }
+
+    private void btnHannaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHannaActionPerformed
+        new PagHannaSushi().setVisible(true);
+    }//GEN-LAST:event_btnHannaActionPerformed
+
+    private void btnSaturnoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaturnoActionPerformed
+        new PagPizzariaSaturno().setVisible(true);
+    }//GEN-LAST:event_btnSaturnoActionPerformed
+
+    private void bntClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntClienteActionPerformed
+        new PagLogin().setVisible(true);
+    }//GEN-LAST:event_bntClienteActionPerformed
+
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton5ActionPerformed
@@ -826,7 +883,7 @@ public class PagPedidos extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void bntEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntEmpresaActionPerformed
-        // TODO add your handling code here:
+        new CadastroProprietario().setVisible(true);
     }//GEN-LAST:event_bntEmpresaActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -844,7 +901,7 @@ public class PagPedidos extends javax.swing.JFrame {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -889,7 +946,7 @@ public class PagPedidos extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
+    private javax.swing.JButton btnSaturno;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
@@ -911,10 +968,10 @@ public class PagPedidos extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
+    private javax.swing.JButton btnPaginaInicial;
+    private javax.swing.JButton btnRestaurantes;
+    private javax.swing.JButton btnSobreNos;
+    private javax.swing.JButton btnHanna;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;

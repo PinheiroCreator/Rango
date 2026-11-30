@@ -4,6 +4,11 @@
  */
 package Visao;
 
+import Controle.UsuarioControle;
+import Persistencia.ClienteDAO;
+import java.util.concurrent.ExecutionException;
+import javax.swing.*;
+
 /**
  *
  * @author arthur
@@ -12,11 +17,34 @@ public class CadastroCliente extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroCliente.class.getName());
 
+    private final UsuarioControle controle = new UsuarioControle(new ClienteDAO());
+    private final JTextField nome = new JTextField(29);
+    private final JTextField cpf = new JTextField(29);
+    private final JTextField email = new JTextField(29);
+    private final JTextField telefone = new JTextField(29);
+    private final JButton salvar = new JButton("Salvar cadastro");
+
     /**
      * Creates new form CadastroCliente
      */
     public CadastroCliente() {
         initComponents();
+        // O formulário original do NetBeans é um esqueleto vazio.
+        JPanel conteudo = new JPanel(new java.awt.BorderLayout());
+        setContentPane(conteudo);
+        JPanel formulario = EstiloRanGO.formulario(this, "Cadastro de cliente",
+                "Preencha seus dados para se cadastrar.");
+        EstiloRanGO.adicionarCampo(formulario, "Nome completo", nome);
+        EstiloRanGO.adicionarCampo(formulario, "CPF", cpf);
+        EstiloRanGO.adicionarCampo(formulario, "E-mail", email);
+        EstiloRanGO.adicionarCampo(formulario, "Telefone", telefone);
+        JButton voltar = new JButton("Voltar");
+        EstiloRanGO.botao(salvar, true);
+        EstiloRanGO.botao(voltar, false);
+        salvar.addActionListener(evento -> salvarCadastro());
+        voltar.addActionListener(evento -> dispose());
+        formulario.add(EstiloRanGO.acoes(salvar, voltar));
+        EstiloRanGO.finalizar(this, salvar);
     }
 
     /**
@@ -43,6 +71,56 @@ public class CadastroCliente extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void salvarCadastro() {
+        String nomeCliente = nome.getText();
+        String cpfCliente = cpf.getText();
+        String emailCliente = email.getText();
+        String telefoneCliente = telefone.getText();
+        habilitarCampos(false);
+
+        new SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                controle.incluirCliente(nomeCliente, cpfCliente, emailCliente, telefoneCliente);
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    get();
+                    if (isDisplayable()) {
+                        JOptionPane.showMessageDialog(CadastroCliente.this, "Cliente cadastrado com sucesso.");
+                        dispose();
+                    }
+                } catch (InterruptedException erro) {
+                    Thread.currentThread().interrupt();
+                } catch (ExecutionException erro) {
+                    Throwable causa = erro.getCause();
+                    String mensagem = causa instanceof IllegalArgumentException
+                            ? causa.getMessage() : "Não foi possível salvar o cadastro.";
+                    if (!(causa instanceof IllegalArgumentException)) {
+                        logger.log(java.util.logging.Level.WARNING, "Falha no cadastro de cliente", causa);
+                    }
+                    if (isDisplayable()) {
+                        JOptionPane.showMessageDialog(CadastroCliente.this, mensagem, "Cadastro",
+                                JOptionPane.WARNING_MESSAGE);
+                    }
+                } finally {
+                    habilitarCampos(true);
+                }
+            }
+        }.execute();
+    }
+
+    private void habilitarCampos(boolean habilitado) {
+        nome.setEnabled(habilitado);
+        cpf.setEnabled(habilitado);
+        email.setEnabled(habilitado);
+        telefone.setEnabled(habilitado);
+        salvar.setEnabled(habilitado);
+    }
 
     /**
      * @param args the command line arguments

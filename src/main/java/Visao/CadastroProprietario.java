@@ -4,12 +4,12 @@
  */
 package Visao;
 
-import Model.CategoriaEstabelecimento;
-import Model.CategoriaEstabelecimento;
 import Controle.EstabelecimentoControle;
-import Persistencia.IEstabelecimentoCRUD;
 import Persistencia.EstabelecimentoDAO;
-import javax.swing.*;
+import java.util.concurrent.ExecutionException;
+import java.util.logging.Level;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
 
 /**
  *
@@ -22,11 +22,27 @@ public class CadastroProprietario extends javax.swing.JFrame {
     /**
      * Creates new form CadastroProprietario
      */
-    private EstabelecimentoControle estabelecimentoControle;
+    private final EstabelecimentoControle estabelecimentoControle =
+            new EstabelecimentoControle(new EstabelecimentoDAO());
 
     public CadastroProprietario() {
 
         initComponents();
+        setTitle("Cadastro de empresa | RanGO");
+        EstiloRanGO.cabecalho(panelRango, RanGo1);
+        EstiloRanGO.botao(BTNSalvarProprietario, true);
+        getRootPane().setDefaultButton(BTNSalvarProprietario);
+        jLabel1.setLabelFor(TXTFRazaoSocial);
+        jLabel2.setLabelFor(TXTFNomeFantasia);
+        jLabel4.setLabelFor(CBXCategoria);
+        jLabel5.setLabelFor(TXTFTelefone);
+        jLabel6.setLabelFor(TXTFCnpj);
+        for (javax.swing.JTextField campo : new javax.swing.JTextField[]{
+                TXTFCnpj, TXTFRazaoSocial, TXTFNomeFantasia, TXTFTelefone}) {
+            EstiloRanGO.campo(campo);
+        }
+        pack();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -48,9 +64,9 @@ public class CadastroProprietario extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         panelRango = new javax.swing.JPanel();
         RanGo1 = new javax.swing.JLabel();
-        PaginaInicial1 = new javax.swing.JLabel();
-        Restaurantes1 = new javax.swing.JLabel();
-        SobreNos1 = new javax.swing.JLabel();
+        btnPaginaInicial = new javax.swing.JButton();
+        btnRestaurantes = new javax.swing.JButton();
+        btnSobreNos = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -93,7 +109,7 @@ public class CadastroProprietario extends javax.swing.JFrame {
 
         jLabel3.setText("jLabel3");
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -103,22 +119,26 @@ public class CadastroProprietario extends javax.swing.JFrame {
         RanGo1.setForeground(new java.awt.Color(255, 204, 0));
         RanGo1.setText("RanGO");
 
-        PaginaInicial1.setBackground(new java.awt.Color(255, 255, 255));
-        PaginaInicial1.setForeground(java.awt.SystemColor.activeCaptionBorder);
-        PaginaInicial1.setText("Página Inicial");
-        PaginaInicial1.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                PaginaInicial1MouseClicked(evt);
-            }
-        });
+        btnPaginaInicial.setForeground(new java.awt.Color(255, 255, 255));
+        btnPaginaInicial.setText("Página Inicial");
+        btnPaginaInicial.setBorderPainted(false);
+        btnPaginaInicial.setContentAreaFilled(false);
+        btnPaginaInicial.setMargin(new java.awt.Insets(4, 6, 4, 6));
+        btnPaginaInicial.addActionListener(this::btnPaginaInicialActionPerformed);
 
-        Restaurantes1.setBackground(new java.awt.Color(255, 255, 255));
-        Restaurantes1.setForeground(java.awt.SystemColor.activeCaptionBorder);
-        Restaurantes1.setText("Restaurantes");
+        btnRestaurantes.setForeground(new java.awt.Color(255, 255, 255));
+        btnRestaurantes.setText("Restaurantes");
+        btnRestaurantes.setBorderPainted(false);
+        btnRestaurantes.setContentAreaFilled(false);
+        btnRestaurantes.setMargin(new java.awt.Insets(4, 6, 4, 6));
+        btnRestaurantes.addActionListener(this::btnRestaurantesActionPerformed);
 
-        SobreNos1.setBackground(new java.awt.Color(255, 255, 255));
-        SobreNos1.setForeground(java.awt.SystemColor.activeCaptionBorder);
-        SobreNos1.setText("Sobre Nós");
+        btnSobreNos.setForeground(new java.awt.Color(255, 255, 255));
+        btnSobreNos.setText("Sobre Nós");
+        btnSobreNos.setBorderPainted(false);
+        btnSobreNos.setContentAreaFilled(false);
+        btnSobreNos.setMargin(new java.awt.Insets(4, 6, 4, 6));
+        btnSobreNos.addActionListener(this::btnSobreNosActionPerformed);
 
         javax.swing.GroupLayout panelRangoLayout = new javax.swing.GroupLayout(panelRango);
         panelRango.setLayout(panelRangoLayout);
@@ -128,11 +148,11 @@ public class CadastroProprietario extends javax.swing.JFrame {
                 .addGap(47, 47, 47)
                 .addComponent(RanGo1)
                 .addGap(115, 115, 115)
-                .addComponent(PaginaInicial1)
+                .addComponent(btnPaginaInicial)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(Restaurantes1)
+                .addComponent(btnRestaurantes)
                 .addGap(18, 18, 18)
-                .addComponent(SobreNos1)
+                .addComponent(btnSobreNos)
                 .addContainerGap(354, Short.MAX_VALUE))
         );
         panelRangoLayout.setVerticalGroup(
@@ -144,9 +164,9 @@ public class CadastroProprietario extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelRangoLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(panelRangoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(SobreNos1)
-                    .addComponent(Restaurantes1)
-                    .addComponent(PaginaInicial1))
+                    .addComponent(btnSobreNos)
+                    .addComponent(btnRestaurantes)
+                    .addComponent(btnPaginaInicial))
                 .addGap(28, 28, 28))
         );
 
@@ -260,12 +280,34 @@ public class CadastroProprietario extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnPaginaInicialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaInicialActionPerformed
+        PagInicial.abrir();
+    }//GEN-LAST:event_btnPaginaInicialActionPerformed
+
+    private void btnRestaurantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRestaurantesActionPerformed
+        PagPedidos.abrir();
+    }//GEN-LAST:event_btnRestaurantesActionPerformed
+
+    private void btnSobreNosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSobreNosActionPerformed
+        PagInicial.mostrarSobreNos(this);
+    }//GEN-LAST:event_btnSobreNosActionPerformed
+
     private void limparTela () {
 
         TXTFCnpj.setText("");
         TXTFRazaoSocial.setText("");
         TXTFNomeFantasia.setText("");
         TXTFTelefone.setText("");
+        CBXCategoria.setSelectedIndex(0);
+    }
+
+    private void habilitarCadastro(boolean habilitado) {
+        TXTFCnpj.setEnabled(habilitado);
+        TXTFRazaoSocial.setEnabled(habilitado);
+        TXTFNomeFantasia.setEnabled(habilitado);
+        TXTFTelefone.setEnabled(habilitado);
+        CBXCategoria.setEnabled(habilitado);
+        BTNSalvarProprietario.setEnabled(habilitado);
     }
 
     private void PaginaInicialMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PaginaInicialMouseClicked
@@ -276,10 +318,6 @@ public class CadastroProprietario extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_bntEmpresaActionPerformed
 
-    private void PaginaInicial1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PaginaInicial1MouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_PaginaInicial1MouseClicked
-
     private void CBXCategoriaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CBXCategoriaActionPerformed
         
         
@@ -287,28 +325,43 @@ public class CadastroProprietario extends javax.swing.JFrame {
 
     private void BTNSalvarProprietarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNSalvarProprietarioActionPerformed
 
-            try {
-                String categoria = (String) CBXCategoria.getSelectedItem();
+        String cnpj = TXTFCnpj.getText();
+        String nomeFantasia = TXTFNomeFantasia.getText();
+        String razaoSocial = TXTFRazaoSocial.getText();
+        String telefone = TXTFTelefone.getText();
+        String categoria = (String) CBXCategoria.getSelectedItem();
 
+        habilitarCadastro(false);
+        new SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
                 estabelecimentoControle.incluirEstabelecimento(
-                        TXTFCnpj.getText(),
-                        TXTFNomeFantasia.getText(),
-                        TXTFRazaoSocial.getText(),
-                        TXTFTelefone.getText(),
-                        "",
-                        categoria,
-                        false
-                );
-
-                JOptionPane.showMessageDialog(rootPane,
-                        "Estabelecimento cadastrado com sucesso!");
-
-                this.limparTela();
-
-            } catch (Exception erro) {
-                JOptionPane.showMessageDialog(rootPane, erro.getMessage());
+                        cnpj, nomeFantasia, razaoSocial, telefone, "", categoria, false);
+                return null;
             }
-        }
+
+            @Override
+            protected void done() {
+                try {
+                    get();
+                    limparTela();
+                    JOptionPane.showMessageDialog(rootPane, "Estabelecimento cadastrado com sucesso!");
+                } catch (InterruptedException erro) {
+                    Thread.currentThread().interrupt();
+                } catch (ExecutionException erro) {
+                    Throwable causa = erro.getCause();
+                    if (causa instanceof IllegalArgumentException) {
+                        JOptionPane.showMessageDialog(rootPane, causa.getMessage());
+                    } else {
+                        logger.log(Level.WARNING, "Falha ao cadastrar estabelecimento", causa);
+                        JOptionPane.showMessageDialog(rootPane, "Não foi possível cadastrar o estabelecimento.");
+                    }
+                } finally {
+                    habilitarCadastro(true);
+                }
+            }
+        }.execute();
+    }//GEN-LAST:event_BTNSalvarProprietarioActionPerformed
 
     /**
      * @param args the command line arguments
@@ -339,13 +392,13 @@ public class CadastroProprietario extends javax.swing.JFrame {
     private javax.swing.JButton BTNSalvarProprietario;
     private javax.swing.JComboBox<String> CBXCategoria;
     private javax.swing.JLabel PaginaInicial;
-    private javax.swing.JLabel PaginaInicial1;
+    private javax.swing.JButton btnPaginaInicial;
     private javax.swing.JLabel RanGo;
     private javax.swing.JLabel RanGo1;
     private javax.swing.JLabel Restaurantes;
-    private javax.swing.JLabel Restaurantes1;
+    private javax.swing.JButton btnRestaurantes;
     private javax.swing.JLabel SobreNos;
-    private javax.swing.JLabel SobreNos1;
+    private javax.swing.JButton btnSobreNos;
     private javax.swing.JTextField TXTFCnpj;
     private javax.swing.JTextField TXTFNomeFantasia;
     private javax.swing.JTextField TXTFRazaoSocial;

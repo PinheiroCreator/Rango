@@ -130,6 +130,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Restaurantes"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BTNRestaurantesActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="Rango">
           <Properties>
@@ -159,11 +162,11 @@
                       <EmptySpace min="-2" pref="47" max="-2" attributes="0"/>
                       <Component id="RanGo" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="115" max="-2" attributes="0"/>
-                      <Component id="PaginaInicial" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnPaginaInicial" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="Restaurantes" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnRestaurantes" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="SobreNos" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnSobreNos" min="-2" max="-2" attributes="0"/>
                       <EmptySpace pref="136" max="32767" attributes="0"/>
                       <Component id="bntEmpresa" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -184,9 +187,9 @@
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="bntEmpresa" alignment="3" min="-2" pref="43" max="-2" attributes="0"/>
                           <Component id="bntCliente" alignment="3" min="-2" pref="43" max="-2" attributes="0"/>
-                          <Component id="SobreNos" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="Restaurantes" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="PaginaInicial" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnSobreNos" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnRestaurantes" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnPaginaInicial" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
                   </Group>
@@ -205,30 +208,37 @@
                 <Property name="text" type="java.lang.String" value="RanGO"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="PaginaInicial">
+            <Component class="javax.swing.JButton" name="btnPaginaInicial">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                </Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="c0" green="c0" id="Active Caption Border" palette="2" red="c0" type="palette"/>
+                  <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="P&#xe1;gina Inicial"/>
+                <Property name="borderPainted" type="boolean" value="false"/>
+                <Property name="contentAreaFilled" type="boolean" value="false"/>
+                <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
+                  <Insets value="[4, 6, 4, 6]"/>
+                </Property>
               </Properties>
               <Events>
-                <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="PaginaInicialMouseClicked"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnPaginaInicialActionPerformed"/>
               </Events>
             </Component>
-            <Component class="javax.swing.JLabel" name="Restaurantes">
+            <Component class="javax.swing.JButton" name="btnRestaurantes">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="c0" green="c0" id="Active Caption Border" palette="2" red="c0" type="palette"/>
-                </Property>
                 <Property name="text" type="java.lang.String" value="Restaurantes"/>
+                <Property name="borderPainted" type="boolean" value="false"/>
+                <Property name="contentAreaFilled" type="boolean" value="false"/>
+                <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
+                  <Insets value="[4, 6, 4, 6]"/>
+                </Property>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRestaurantesActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="bntEmpresa">
               <Properties>
@@ -249,16 +259,21 @@
                 <Property name="text" type="java.lang.String" value="Cliente"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="SobreNos">
+            <Component class="javax.swing.JButton" name="btnSobreNos">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="c0" green="c0" id="Active Caption Border" palette="2" red="c0" type="palette"/>
-                </Property>
                 <Property name="text" type="java.lang.String" value="Sobre N&#xf3;s"/>
+                <Property name="borderPainted" type="boolean" value="false"/>
+                <Property name="contentAreaFilled" type="boolean" value="false"/>
+                <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
+                  <Insets value="[4, 6, 4, 6]"/>
+                </Property>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSobreNosActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>

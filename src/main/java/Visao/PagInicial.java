@@ -17,6 +17,14 @@ public class PagInicial extends javax.swing.JFrame {
      */
     public PagInicial() {
         initComponents();
+        EstiloRanGO.cabecalho(panelRango, RanGo);
+        EstiloRanGO.botao(BTNRestaurantes, true);
+        EstiloRanGO.botao(bntSaibaMais, false);
+        EstiloRanGO.botao(bntEmpresa, false);
+        EstiloRanGO.botao(bntCliente, false);
+        bntCliente.setText("Entrar");
+        bntCliente.addActionListener(evento -> new PagLogin().setVisible(true));
+        pack();
     }
 
     /**
@@ -33,11 +41,11 @@ public class PagInicial extends javax.swing.JFrame {
         Rango = new javax.swing.JLabel();
         panelRango = new javax.swing.JPanel();
         RanGo = new javax.swing.JLabel();
-        PaginaInicial = new javax.swing.JLabel();
-        Restaurantes = new javax.swing.JLabel();
+        btnPaginaInicial = new javax.swing.JButton();
+        btnRestaurantes = new javax.swing.JButton();
         bntEmpresa = new javax.swing.JButton();
         bntCliente = new javax.swing.JButton();
-        SobreNos = new javax.swing.JLabel();
+        btnSobreNos = new javax.swing.JButton();
         bntSaibaMais = new javax.swing.JButton();
         labelOqFaremos = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -67,6 +75,7 @@ public class PagInicial extends javax.swing.JFrame {
         BTNRestaurantes.setBackground(new java.awt.Color(0, 51, 0));
         BTNRestaurantes.setForeground(new java.awt.Color(255, 255, 255));
         BTNRestaurantes.setText("Restaurantes");
+        BTNRestaurantes.addActionListener(this::BTNRestaurantesActionPerformed);
 
         Rango.setBackground(new java.awt.Color(0, 51, 0));
         Rango.setFont(new java.awt.Font("Caladea", 1, 30)); // NOI18N
@@ -79,18 +88,19 @@ public class PagInicial extends javax.swing.JFrame {
         RanGo.setForeground(new java.awt.Color(255, 204, 0));
         RanGo.setText("RanGO");
 
-        PaginaInicial.setBackground(new java.awt.Color(255, 255, 255));
-        PaginaInicial.setForeground(java.awt.SystemColor.activeCaptionBorder);
-        PaginaInicial.setText("Página Inicial");
-        PaginaInicial.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                PaginaInicialMouseClicked(evt);
-            }
-        });
+        btnPaginaInicial.setForeground(new java.awt.Color(255, 255, 255));
+        btnPaginaInicial.setText("Página Inicial");
+        btnPaginaInicial.setBorderPainted(false);
+        btnPaginaInicial.setContentAreaFilled(false);
+        btnPaginaInicial.setMargin(new java.awt.Insets(4, 6, 4, 6));
+        btnPaginaInicial.addActionListener(this::btnPaginaInicialActionPerformed);
 
-        Restaurantes.setBackground(new java.awt.Color(255, 255, 255));
-        Restaurantes.setForeground(java.awt.SystemColor.activeCaptionBorder);
-        Restaurantes.setText("Restaurantes");
+        btnRestaurantes.setForeground(new java.awt.Color(255, 255, 255));
+        btnRestaurantes.setText("Restaurantes");
+        btnRestaurantes.setBorderPainted(false);
+        btnRestaurantes.setContentAreaFilled(false);
+        btnRestaurantes.setMargin(new java.awt.Insets(4, 6, 4, 6));
+        btnRestaurantes.addActionListener(this::btnRestaurantesActionPerformed);
 
         bntEmpresa.setBackground(new java.awt.Color(0, 102, 204));
         bntEmpresa.setText("Empresa");
@@ -99,9 +109,12 @@ public class PagInicial extends javax.swing.JFrame {
         bntCliente.setBackground(new java.awt.Color(0, 153, 0));
         bntCliente.setText("Cliente");
 
-        SobreNos.setBackground(new java.awt.Color(255, 255, 255));
-        SobreNos.setForeground(java.awt.SystemColor.activeCaptionBorder);
-        SobreNos.setText("Sobre Nós");
+        btnSobreNos.setForeground(new java.awt.Color(255, 255, 255));
+        btnSobreNos.setText("Sobre Nós");
+        btnSobreNos.setBorderPainted(false);
+        btnSobreNos.setContentAreaFilled(false);
+        btnSobreNos.setMargin(new java.awt.Insets(4, 6, 4, 6));
+        btnSobreNos.addActionListener(this::btnSobreNosActionPerformed);
 
         javax.swing.GroupLayout panelRangoLayout = new javax.swing.GroupLayout(panelRango);
         panelRango.setLayout(panelRangoLayout);
@@ -111,11 +124,11 @@ public class PagInicial extends javax.swing.JFrame {
                 .addGap(47, 47, 47)
                 .addComponent(RanGo)
                 .addGap(115, 115, 115)
-                .addComponent(PaginaInicial)
+                .addComponent(btnPaginaInicial)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(Restaurantes)
+                .addComponent(btnRestaurantes)
                 .addGap(18, 18, 18)
-                .addComponent(SobreNos)
+                .addComponent(btnSobreNos)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 136, Short.MAX_VALUE)
                 .addComponent(bntEmpresa)
                 .addGap(18, 18, 18)
@@ -133,9 +146,9 @@ public class PagInicial extends javax.swing.JFrame {
                 .addGroup(panelRangoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(bntEmpresa, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(bntCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(SobreNos)
-                    .addComponent(Restaurantes)
-                    .addComponent(PaginaInicial))
+                    .addComponent(btnSobreNos)
+                    .addComponent(btnRestaurantes)
+                    .addComponent(btnPaginaInicial))
                 .addGap(15, 15, 15))
         );
 
@@ -400,16 +413,47 @@ public class PagInicial extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void PaginaInicialMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PaginaInicialMouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_PaginaInicialMouseClicked
+    private void btnPaginaInicialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaInicialActionPerformed
+        PagInicial.abrir();
+    }//GEN-LAST:event_btnPaginaInicialActionPerformed
+
+    private void btnRestaurantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRestaurantesActionPerformed
+        PagPedidos.abrir();
+    }//GEN-LAST:event_btnRestaurantesActionPerformed
+
+    private void btnSobreNosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSobreNosActionPerformed
+        PagInicial.mostrarSobreNos(this);
+    }//GEN-LAST:event_btnSobreNosActionPerformed
+
+    private void BTNRestaurantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNRestaurantesActionPerformed
+        PagPedidos.abrir();
+    }//GEN-LAST:event_BTNRestaurantesActionPerformed
+
+    static void mostrarSobreNos(java.awt.Component origem) {
+        javax.swing.JOptionPane.showMessageDialog(origem,
+                "O RanGO aproxima clientes de pequenos estabelecimentos de alimentação.\n"
+                + "Na página Restaurantes você pode encontrar opções locais e consultar os cardápios disponíveis.",
+                "Sobre Nós | RanGO", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    static void abrir() {
+        for (java.awt.Frame janela : java.awt.Frame.getFrames()) {
+            if (janela instanceof PagInicial && janela.isDisplayable()) {
+                janela.setState(java.awt.Frame.NORMAL);
+                janela.setVisible(true);
+                janela.toFront();
+                return;
+            }
+        }
+        new PagInicial().setVisible(true);
+    }
 
     private void bntEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntEmpresaActionPerformed
-        // TODO add your handling code here:
+        new CadastroProprietario().setVisible(true);
     }//GEN-LAST:event_bntEmpresaActionPerformed
 
     private void bntSaibaMaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntSaibaMaisActionPerformed
-        // TODO add your handling code here:
+        mostrarSobreNos(this);
     }//GEN-LAST:event_bntSaibaMaisActionPerformed
 
     /**
@@ -439,11 +483,11 @@ public class PagInicial extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BTNRestaurantes;
-    private javax.swing.JLabel PaginaInicial;
+    private javax.swing.JButton btnPaginaInicial;
     private javax.swing.JLabel RanGo;
     private javax.swing.JLabel Rango;
-    private javax.swing.JLabel Restaurantes;
-    private javax.swing.JLabel SobreNos;
+    private javax.swing.JButton btnRestaurantes;
+    private javax.swing.JButton btnSobreNos;
     private javax.swing.JButton bntCliente;
     private javax.swing.JButton bntEmpresa;
     private javax.swing.JButton bntSaibaMais;

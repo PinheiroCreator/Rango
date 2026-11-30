@@ -21,7 +21,7 @@ public class Foto extends JPanel {
 
     public Foto() {
         setOpaque(false);
-        getAccessibleContext().setAccessibleName("Foto do petshop");
+        getAccessibleContext().setAccessibleName("Foto do estabelecimento");
     }
 
     public String getImagem() {
@@ -32,9 +32,9 @@ public class Foto extends JPanel {
      * Nome do arquivo dentro de src/main/resources/imagens.
      */
     public void setImagem(String imagem) {
-        this.imagem = imagem;
+        this.imagem = imagem == null ? "" : imagem;
         figura = null;
-        if (!imagem.isEmpty()) {
+        if (!this.imagem.isEmpty()) {
             try (var in = Foto.class.getResourceAsStream("/imagens/" + imagem)) {
                 figura = ImageIO.read(in);
             } catch (IOException | IllegalArgumentException e) {
@@ -68,7 +68,7 @@ public class Foto extends JPanel {
             g2.setColor(new Color(40, 20, 70, 25));
             g2.fill(new RoundRectangle2D.Double(1, 2, w - 2, h - 2, raio, raio));
         }
-        g2.setClip(raio < 0 ? new Ellipse2D.Double(0, 0, w, h) : new RoundRectangle2D.Double(0, 0, w - 2, h - 2, raio, raio));
+        g2.clip(raio < 0 ? new Ellipse2D.Double(0, 0, w, h) : new RoundRectangle2D.Double(0, 0, w - 2, h - 2, raio, raio));
         if (figura != null) {
             g2.drawImage(figura, 0, 0, raio < 0 ? w : w - 2, raio < 0 ? h : h - 2, null);
         }

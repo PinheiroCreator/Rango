@@ -1,41 +1,37 @@
 package Persistencia;
 
 import Model.Usuario;
-import java.lang.Exception;
-import java.lang.*;
-import java.sql.*; // import de interface para a comunicação com o banco de dados
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class ClienteDAO implements IClienteCRUD {
 
-    private Connection conexao = null;
-
-    public ClienteDAO() throws Exception {
-
-        try {
-            conexao = conexaoBD.getConexao();
-        } catch (java.lang.Exception erro) {
-            throw erro;
+    @Override
+    public void incluir(Usuario usuario) throws Exception {
+        String sql = "INSERT INTO Usuario(cpf,nome,email,telefone) VALUES(?,?,?,?)";
+        try (Connection conexao = conexaoBD.getConexao();
+             PreparedStatement comando = conexao.prepareStatement(sql)) {
+            comando.setString(1, usuario.getCpf());
+            comando.setString(2, usuario.getNome());
+            comando.setString(3, usuario.getEmail());
+            comando.setString(4, usuario.getTelefone());
+            comando.executeUpdate();
+        } catch (SQLException erro) {
+            throw new Exception("Falha ao salvar o cadastro no banco de dados.", erro);
         }
     }
 
     @Override
-
-    public void incluir(Usuario objUsuario) throws Exception {
-
-        try {
-            String sql = "INSERT INTO Usuario(cpf,nome,email,telefone)  VALUES(?,?,?,?)";
-            PreparedStatement preparedStatement = conexao.prepareStatement(sql);
-
-            preparedStatement.setString(1, objUsuario.getCpf());
-            preparedStatement.setString(2, objUsuario.getNome());
-            preparedStatement.setString(3, objUsuario.getEmail());
-            preparedStatement.setString(4, objUsuario.getTelefone());
-
-            preparedStatement.executeUpdate();
-
-        } catch (SQLException erroSQL) {
-            // Erro do comando SQL - chave, coluna, nome da tabela, ...
-            throw new Exception("SQL ERRO INCLUIR: " + erroSQL.getMessage());
+    public boolean existeEmail(String email) throws SQLException {
+        String sql = "SELECT 1 FROM Usuario WHERE LOWER(TRIM(email)) = LOWER(?) LIMIT 1";
+        try (Connection conexao = conexaoBD.getConexao();
+             PreparedStatement comando = conexao.prepareStatement(sql)) {
+            comando.setString(1, email);
+            try (ResultSet resultado = comando.executeQuery()) {
+                return resultado.next();
+            }
         }
     }
 }

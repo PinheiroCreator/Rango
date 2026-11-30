@@ -1,46 +1,26 @@
 package Persistencia;
 
 import Model.Estabelecimento;
-import java.lang.Exception;
-import java.lang.*;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 
 public class EstabelecimentoDAO implements IEstabelecimentoCRUD {
 
-    private Connection conexao = null;
-
-    public EstabelecimentoDAO() throws Exception {
-
-        try {
-
-            conexao = conexaoBD.getConexao();
-        }
-            catch (java.lang.Exception erro) {
-            throw  erro;
-            }
-    }
-
     @Override
-
-    public void incluir(Estabelecimento objEstabelecimenrto) throws Exception {
-
-        try {
-
-            String sqlEstabelecimento = "INSERT INTO Estabelecimento(cnpj,nomeFantasia,razaoSocial,telefone,descricao,categoria) VALUES(?,?,?,?,?,?,)";
-            PreparedStatement preparedStatement = conexao.prepareStatement(sqlEstabelecimento);
-
-            preparedStatement.setString(1, objEstabelecimenrto.getCnpj());
-            preparedStatement.setString(2, objEstabelecimenrto.getNomeFantasia());
-            preparedStatement.setString(3, objEstabelecimenrto.getRazaoSocial());
-            preparedStatement.setString(4, objEstabelecimenrto.getTelefone());
-            preparedStatement.setString(5, objEstabelecimenrto.getDescricao());
-            preparedStatement.setString(6, objEstabelecimenrto.getCategoria().name());
-
-            preparedStatement.executeUpdate();
+    public void incluir(Estabelecimento estabelecimento) throws Exception {
+        String sql = "INSERT INTO Estabelecimento(cnpj,nomeFantasia,razaoSocial,telefone,descricao,categoria) VALUES(?,?,?,?,?,?)";
+        try (Connection conexao = conexaoBD.getConexao();
+             PreparedStatement comando = conexao.prepareStatement(sql)) {
+            comando.setString(1, estabelecimento.getCnpj());
+            comando.setString(2, estabelecimento.getNomeFantasia());
+            comando.setString(3, estabelecimento.getRazaoSocial());
+            comando.setString(4, estabelecimento.getTelefone());
+            comando.setString(5, estabelecimento.getDescricao());
+            comando.setString(6, estabelecimento.getCategoria().name());
+            comando.executeUpdate();
+        } catch (SQLException erro) {
+            throw new Exception("Falha ao salvar o cadastro no banco de dados.", erro);
         }
-            catch (SQLException erroSQL) {
-
-            throw new Exception("SQL ERRO INCLUI: " + erroSQL.getMessage());
-            }
     }
 }
