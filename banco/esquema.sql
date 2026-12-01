@@ -6,7 +6,8 @@ CREATE TABLE usuario (
     cpf VARCHAR(20) NOT NULL UNIQUE,
     nome TEXT NOT NULL,
     email TEXT NOT NULL,
-    telefone VARCHAR(30) NOT NULL
+    telefone VARCHAR(30) NOT NULL,
+    senha_hash TEXT
 );
 
 CREATE UNIQUE INDEX usuario_email_unico ON usuario (LOWER(TRIM(email)));

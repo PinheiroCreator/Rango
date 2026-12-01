@@ -16,6 +16,7 @@ public class PagLogin extends JFrame {
     public PagLogin() {
         initComponents();
         lblEmail.setLabelFor(email);
+        lblSenha.setLabelFor(senha);
         getRootPane().setDefaultButton(entrar);
         setMinimumSize(getSize());
     }
@@ -31,6 +32,8 @@ public class PagLogin extends JFrame {
         lblOrientacao = new javax.swing.JLabel();
         lblEmail = new javax.swing.JLabel();
         email = new javax.swing.JTextField();
+        lblSenha = new javax.swing.JLabel();
+        senha = new javax.swing.JPasswordField();
         mensagem = new javax.swing.JLabel();
         entrar = new javax.swing.JButton();
         voltar = new javax.swing.JButton();
@@ -38,21 +41,23 @@ public class PagLogin extends JFrame {
         cadastrarEmpresa = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Acesso de demonstração | RanGO");
+        setTitle("Entrar como cliente | RanGO");
         painelCabecalho.setBackground(new java.awt.Color(0, 51, 0));
         lblRanGO.setText("RanGO");
         lblRanGO.setForeground(new java.awt.Color(255, 204, 0));
         lblRanGO.setFont(new java.awt.Font("Serif", 1, 32));
         painelFundo.setBackground(new java.awt.Color(244, 247, 242));
         painelLogin.setBackground(new java.awt.Color(255, 255, 255));
-        lblTitulo.setText("Acesso de demonstração");
+        lblTitulo.setText("Entrar como cliente");
         lblTitulo.setForeground(new java.awt.Color(0, 51, 0));
         lblTitulo.setFont(new java.awt.Font("SansSerif", 1, 27));
-        lblOrientacao.setText("Informe um e-mail cadastrado para continuar.");
+        lblOrientacao.setText("Informe seu e-mail e sua senha.");
         lblOrientacao.setForeground(new java.awt.Color(35, 52, 39));
         lblEmail.setText("E-mail");
         lblEmail.setForeground(new java.awt.Color(35, 52, 39));
         email.setColumns(29);
+        lblSenha.setText("Senha");
+        senha.setColumns(29);
         mensagem.setText(" ");
         entrar.setText("Continuar");
         entrar.addActionListener(this::entrarActionPerformed);
@@ -78,6 +83,8 @@ public class PagLogin extends JFrame {
                         .addComponent(lblOrientacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lblEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(email, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblSenha)
+                        .addComponent(senha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(mensagem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(painelLoginLayout.createSequentialGroup()
                             .addComponent(entrar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -100,6 +107,10 @@ public class PagLogin extends JFrame {
                     .addComponent(lblEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGap(4, 4, 4)
                     .addComponent(email, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(8, 8, 8)
+                    .addComponent(lblSenha)
+                    .addGap(4, 4, 4)
+                    .addComponent(senha, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGap(12, 12, 12)
                     .addComponent(mensagem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGap(10, 10, 10)
@@ -166,17 +177,19 @@ public class PagLogin extends JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void entrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarActionPerformed
+        char[] senhaDigitada = senha.getPassword();
+        senha.setText("");
         try {
-            if (controle.emailCadastrado(email.getText())) {
+            if (controle.autenticar(email.getText(), senhaDigitada)) {
                 Navegacao.substituir(this, new PagPedidos());
             } else {
-                exibirMensagem("E-mail ainda não cadastrado.");
+                exibirMensagem("E-mail ou senha inválidos.");
             }
-        } catch (IllegalArgumentException erro) {
-            exibirMensagem(erro.getMessage());
         } catch (Exception erro) {
             logger.log(Level.WARNING, "Falha ao consultar cadastro", erro);
-            exibirMensagem("Não foi possível consultar o cadastro.");
+            exibirMensagem("Não foi possível entrar agora.");
+        } finally {
+            java.util.Arrays.fill(senhaDigitada, '\0');
         }
     }//GEN-LAST:event_entrarActionPerformed
 
@@ -209,6 +222,8 @@ public class PagLogin extends JFrame {
     private javax.swing.JLabel lblOrientacao;
     private javax.swing.JLabel lblRanGO;
     private javax.swing.JLabel lblTitulo;
+    private javax.swing.JLabel lblSenha;
+    private javax.swing.JPasswordField senha;
     private javax.swing.JLabel mensagem;
     private javax.swing.JPanel painelCabecalho;
     private javax.swing.JPanel painelFundo;

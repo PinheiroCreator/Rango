@@ -22,6 +22,7 @@ public class CadastroCliente extends javax.swing.JFrame {
     private final JTextField cpf = new JTextField(29);
     private final JTextField email = new JTextField(29);
     private final JTextField telefone = new JTextField(29);
+    private final JPasswordField senha = new JPasswordField(29);
     private final JButton salvar = new JButton("Salvar cadastro");
 
     /**
@@ -38,6 +39,7 @@ public class CadastroCliente extends javax.swing.JFrame {
         EstiloRanGO.adicionarCampo(formulario, "CPF", cpf);
         EstiloRanGO.adicionarCampo(formulario, "E-mail", email);
         EstiloRanGO.adicionarCampo(formulario, "Telefone", telefone);
+        EstiloRanGO.adicionarCampo(formulario, "Senha", senha);
         JButton voltar = new JButton("Voltar");
         EstiloRanGO.botao(salvar, EstiloRanGO.TipoBotao.PRINCIPAL);
         EstiloRanGO.botao(voltar, EstiloRanGO.TipoBotao.SECUNDARIO);
@@ -77,20 +79,27 @@ public class CadastroCliente extends javax.swing.JFrame {
         String cpfCliente = cpf.getText();
         String emailCliente = email.getText();
         String telefoneCliente = telefone.getText();
+        char[] senhaCliente = senha.getPassword();
+        senha.setText("");
         habilitarCampos(false);
 
-        new SwingWorker<Long, Void>() {
+        new SwingWorker<Void, Void>() {
             @Override
-            protected Long doInBackground() throws Exception {
-                return controle.incluirCliente(nomeCliente, cpfCliente, emailCliente, telefoneCliente);
+            protected Void doInBackground() throws Exception {
+                try {
+                    controle.cadastrarCliente(nomeCliente, cpfCliente, emailCliente, telefoneCliente, senhaCliente);
+                    return null;
+                } finally {
+                    java.util.Arrays.fill(senhaCliente, '\0');
+                }
             }
 
             @Override
             protected void done() {
                 try {
-                    long id = get();
+                    get();
                     if (isDisplayable()) {
-                        JOptionPane.showMessageDialog(CadastroCliente.this, "Cliente cadastrado com sucesso. ID: " + id);
+                        JOptionPane.showMessageDialog(CadastroCliente.this, "Cliente cadastrado com sucesso.");
                         Navegacao.voltar(CadastroCliente.this);
                     }
                 } catch (InterruptedException erro) {
@@ -120,6 +129,7 @@ public class CadastroCliente extends javax.swing.JFrame {
         cpf.setEnabled(habilitado);
         email.setEnabled(habilitado);
         telefone.setEnabled(habilitado);
+        senha.setEnabled(habilitado);
         salvar.setEnabled(habilitado);
     }
 

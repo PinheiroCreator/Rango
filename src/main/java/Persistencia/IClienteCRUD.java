@@ -1,11 +1,12 @@
 package Persistencia;
 
-import Model.Usuario;
 import Model.Cliente;
 
 public interface IClienteCRUD {
 
-    void incluir(Usuario usuario) throws Exception;
+    void incluir(Cliente cliente, String senhaHash) throws Exception;
+
+    String buscarSenhaHash(String email) throws Exception;
 
     Cliente buscar(long id) throws Exception;
 
@@ -14,7 +15,5 @@ public interface IClienteCRUD {
     boolean atualizar(Cliente cliente) throws Exception;
 
     boolean excluir(long id) throws Exception;
-
-    boolean existeEmail(String email) throws Exception;
 
 }

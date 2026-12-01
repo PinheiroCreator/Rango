@@ -1,6 +1,5 @@
 package Persistencia;
 
-import Model.Usuario;
 import Model.Cliente;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -10,23 +9,38 @@ import java.sql.SQLException;
 public class ClienteDAO implements IClienteCRUD {
 
     @Override
-    public void incluir(Usuario usuario) throws Exception {
-        String sql = "INSERT INTO Usuario(cpf,nome,email,telefone) VALUES(?,?,?,?) RETURNING id";
+    public void incluir(Cliente cliente, String senhaHash) throws Exception {
+        String sql = "INSERT INTO Usuario(cpf,nome,email,telefone,senha_hash) VALUES(?,?,?,?,?) RETURNING id";
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
-            preencher(comando, usuario);
+            preencher(comando, cliente);
+            comando.setString(5, senhaHash);
             try (ResultSet resultado = comando.executeQuery()) {
                 resultado.next();
-                usuario.setId(resultado.getLong("id"));
+                cliente.setId(resultado.getLong("id"));
             }
         } catch (SQLException erro) {
-            throw new Exception("Falha ao salvar o cadastro no banco de dados.", erro);
+            String estado = erro.getSQLState();
+            if (estado != null && estado.startsWith("08")) {
+                throw new IllegalArgumentException("Não foi possível conectar ao PostgreSQL. Confira se o serviço está ativo.", erro);
+            }
+            if ("23505".equals(estado)) {
+                throw new IllegalArgumentException("Já existe um cadastro com esse CPF ou e-mail.", erro);
+            }
+            throw new SQLException("Falha ao salvar o cadastro no banco de dados.", erro);
         }
     }
 
     @Override
-    public boolean existeEmail(String email) throws SQLException {
-        return buscarPorEmail(email) != null;
+    public String buscarSenhaHash(String email) throws SQLException {
+        String sql = "SELECT senha_hash FROM usuario WHERE LOWER(TRIM(email)) = LOWER(?)";
+        try (Connection conexao = conexaoBD.getConexao();
+             PreparedStatement comando = conexao.prepareStatement(sql)) {
+            comando.setString(1, email);
+            try (ResultSet resultado = comando.executeQuery()) {
+                return resultado.next() ? resultado.getString(1) : null;
+            }
+        }
     }
 
     @Override
@@ -69,11 +83,11 @@ public class ClienteDAO implements IClienteCRUD {
         }
     }
 
-    private void preencher(PreparedStatement comando, Usuario usuario) throws SQLException {
-        comando.setString(1, usuario.getCpf());
-        comando.setString(2, usuario.getNome());
-        comando.setString(3, usuario.getEmail());
-        comando.setString(4, usuario.getTelefone());
+    private void preencher(PreparedStatement comando, Cliente cliente) throws SQLException {
+        comando.setString(1, cliente.getCpf());
+        comando.setString(2, cliente.getNome());
+        comando.setString(3, cliente.getEmail());
+        comando.setString(4, cliente.getTelefone());
     }
 
     private Cliente lerCliente(PreparedStatement comando) throws SQLException {

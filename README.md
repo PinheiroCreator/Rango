@@ -46,3 +46,13 @@ psql -d rango -v ON_ERROR_STOP=1 -f banco/esquema.sql
 Configure `RANGO_DB_URL` com o endereço JDBC do banco, `RANGO_DB_USER` com o usuário e `RANGO_DB_PASSWORD` com a senha antes de iniciar o RanGO. O script é para um banco novo. Em uma instalação que já tem dados, preserve as tabelas existentes e adapte o esquema antes de executar a aplicação.
 
 Em um banco novo, o primeiro cliente tem ID 1. O PostgreSQL gera o ID no cadastro. Entrar novamente não cria outro registro. A sequência pode pular números após uma tentativa de gravação que falhe e não reutiliza IDs de registros excluídos.
+
+### Login de cadastros anteriores
+
+Em bancos criados antes do login com senha, aplique `banco/001_senha_cliente.sql` uma vez. Para atribuir uma senha a um cadastro antigo, execute no terminal, a partir da raiz do projeto e com o banco correto configurado:
+
+```sh
+java -cp "target/classes:$HOME/.m2/repository/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar" Controle.AtivarSenhaCliente
+```
+
+O comando pede o e-mail e a nova senha sem exibir a senha. Ele só atende cadastros que ainda estão sem senha.

@@ -66,6 +66,28 @@
 - O Maven compilou com Java 25. Em PostgreSQL temporário, foram confirmados os IDs de cliente 1, 2 e 3, consulta pelo mesmo e-mail, edição e exclusão nos dois DAOs e a gravação do pedido com quantidade e preço. O banco existente não participou do teste.
 - Seguem pendentes a autenticação por perfil, a gestão de cardápios no banco e o painel do comerciante para acompanhar e mudar o status dos pedidos.
 
+### Diagnóstico do cadastro de clientes
+
+- O cadastro passou a informar quando não consegue conectar ao PostgreSQL ou quando o CPF ou e-mail já está cadastrado.
+- Na máquina local, o serviço PostgreSQL da porta 5432 estava parado. Iniciá-lo requer acesso de administrador. O build com Java 25 passou.
+- Após o serviço voltar, a conexão com o banco local RanGO funcionou, mas as quatro tabelas do aplicativo estavam ausentes. O esquema foi aplicado em `public`. A tabela de clientes ficou acessível e a sequência confirmou o primeiro ID como 1.
+
+### Login de cliente com senha
+
+- Cadastro e login passaram a pedir senha. A senha é armazenada como hash com sal individual; o cadastro exibe apenas a confirmação e mantém o ID interno.
+- A coluna de senha foi adicionada ao esquema e ao banco local. Um cadastro anterior permanece sem senha. O comando local `AtivarSenhaCliente` permite configurá-la sem alterar o ID.
+- O build com Java 25 passou. O teste com PostgreSQL temporário confirmou login válido, recusa de senha errada, e-mail desconhecido e conta sem senha, além da preservação do ID.
+
+### Regra de senha simplificada
+
+- O cadastro e a ativação da senha exigem apenas que o campo seja preenchido. O login compara a senha digitada com a senha protegida da conta do e-mail informado, sem regra de tamanho.
+- O código deixou de oferecer o cadastro sem senha e a consulta de e-mail usada pelo login de demonstração. A tela chama diretamente o método que confere a senha da conta.
+
+### Guia de estudo e apresentação
+
+- O arquivo `GUIA_APRESENTACAO.md` reúne mapa do código, exemplos de POO e SQL, roteiro de demonstração, checklist e perguntas de revisão.
+- O guia foi reorganizado para estudo arquivo por arquivo, com código das classes e SQL, e foco nos eventos e métodos dos botões nas telas.
+
 ## 2026-11-30
 
 ### Alterações locais anteriores à revisão

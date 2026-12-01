@@ -11,18 +11,17 @@ public class UsuarioControle {
         this.crud = crud;
     }
 
-    public long incluirCliente(String nome, String cpf, String email, String telefone) throws Exception {
-
+    public void cadastrarCliente(String nome, String cpf, String email, String telefone, char[] senha) throws Exception {
         validarCliente(nome, cpf, email, telefone);
-
+        if (senha.length == 0) {
+            throw new IllegalArgumentException("Informe uma senha.");
+        }
         Cliente cliente = new Cliente(0, cpf.trim(), nome.trim(), email.trim(), telefone.trim());
-        crud.incluir(cliente);
-        return cliente.getId();
+        crud.incluir(cliente, Senha.proteger(senha));
     }
 
-    public boolean emailCadastrado(String email) throws Exception {
-        validarEmail(email);
-        return crud.existeEmail(email.trim());
+    public boolean autenticar(String email, char[] senha) throws Exception {
+        return Senha.confere(senha, crud.buscarSenhaHash(email.trim()));
     }
 
     private void validarCliente(String nome, String cpf, String email, String telefone) {
