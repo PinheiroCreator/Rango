@@ -33,3 +33,16 @@ Link do formulário para **Estabelecimentos:** [https://docs.google.com/forms/d/
 - Clientes: [N] | Proprietários: [N]
 - Período da coleta: [28/09/26] a [07/12/26]
 - Divulgação: [WhatsApp, abordagem presencial]
+
+## Banco de dados local
+
+Crie um banco PostgreSQL vazio e carregue o esquema:
+
+```sh
+createdb rango
+psql -d rango -v ON_ERROR_STOP=1 -f banco/esquema.sql
+```
+
+Configure `RANGO_DB_URL` com o endereço JDBC do banco, `RANGO_DB_USER` com o usuário e `RANGO_DB_PASSWORD` com a senha antes de iniciar o RanGO. O script é para um banco novo. Em uma instalação que já tem dados, preserve as tabelas existentes e adapte o esquema antes de executar a aplicação.
+
+Em um banco novo, o primeiro cliente tem ID 1. O PostgreSQL gera o ID no cadastro. Entrar novamente não cria outro registro. A sequência pode pular números após uma tentativa de gravação que falhe e não reutiliza IDs de registros excluídos.

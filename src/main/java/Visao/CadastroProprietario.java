@@ -30,7 +30,6 @@ public class CadastroProprietario extends javax.swing.JFrame {
         initComponents();
         setTitle("Cadastro de empresa | RanGO");
         EstiloRanGO.cabecalho(panelRango, RanGo1);
-        EstiloRanGO.botao(BTNSalvarProprietario, true);
         getRootPane().setDefaultButton(BTNSalvarProprietario);
         jLabel1.setLabelFor(TXTFRazaoSocial);
         jLabel2.setLabelFor(TXTFNomeFantasia);
@@ -96,12 +95,12 @@ public class CadastroProprietario extends javax.swing.JFrame {
         Restaurantes.setForeground(java.awt.SystemColor.activeCaptionBorder);
         Restaurantes.setText("Restaurantes");
 
-        bntEmpresa.setBackground(new java.awt.Color(0, 102, 204));
         bntEmpresa.setText("Empresa");
         bntEmpresa.addActionListener(this::bntEmpresaActionPerformed);
+        EstiloRanGO.botao(bntEmpresa, EstiloRanGO.TipoBotao.EMPRESA);
 
-        bntCliente.setBackground(new java.awt.Color(0, 153, 0));
         bntCliente.setText("Cliente");
+        EstiloRanGO.botao(bntCliente, EstiloRanGO.TipoBotao.PRINCIPAL);
 
         SobreNos.setBackground(new java.awt.Color(255, 255, 255));
         SobreNos.setForeground(java.awt.SystemColor.activeCaptionBorder);
@@ -119,26 +118,17 @@ public class CadastroProprietario extends javax.swing.JFrame {
         RanGo1.setForeground(new java.awt.Color(255, 204, 0));
         RanGo1.setText("RanGO");
 
-        btnPaginaInicial.setForeground(new java.awt.Color(255, 255, 255));
         btnPaginaInicial.setText("Página Inicial");
-        btnPaginaInicial.setBorderPainted(false);
-        btnPaginaInicial.setContentAreaFilled(false);
-        btnPaginaInicial.setMargin(new java.awt.Insets(4, 6, 4, 6));
         btnPaginaInicial.addActionListener(this::btnPaginaInicialActionPerformed);
+        EstiloRanGO.botao(btnPaginaInicial, EstiloRanGO.TipoBotao.NAVEGACAO);
 
-        btnRestaurantes.setForeground(new java.awt.Color(255, 255, 255));
         btnRestaurantes.setText("Restaurantes");
-        btnRestaurantes.setBorderPainted(false);
-        btnRestaurantes.setContentAreaFilled(false);
-        btnRestaurantes.setMargin(new java.awt.Insets(4, 6, 4, 6));
         btnRestaurantes.addActionListener(this::btnRestaurantesActionPerformed);
+        EstiloRanGO.botao(btnRestaurantes, EstiloRanGO.TipoBotao.NAVEGACAO);
 
-        btnSobreNos.setForeground(new java.awt.Color(255, 255, 255));
         btnSobreNos.setText("Sobre Nós");
-        btnSobreNos.setBorderPainted(false);
-        btnSobreNos.setContentAreaFilled(false);
-        btnSobreNos.setMargin(new java.awt.Insets(4, 6, 4, 6));
         btnSobreNos.addActionListener(this::btnSobreNosActionPerformed);
+        EstiloRanGO.botao(btnSobreNos, EstiloRanGO.TipoBotao.NAVEGACAO);
 
         javax.swing.GroupLayout panelRangoLayout = new javax.swing.GroupLayout(panelRango);
         panelRango.setLayout(panelRangoLayout);
@@ -193,9 +183,9 @@ public class CadastroProprietario extends javax.swing.JFrame {
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Cnpj:");
 
-        BTNSalvarProprietario.setBackground(new java.awt.Color(0, 51, 0));
         BTNSalvarProprietario.setText("Salvar");
         BTNSalvarProprietario.addActionListener(this::BTNSalvarProprietarioActionPerformed);
+        EstiloRanGO.botao(BTNSalvarProprietario, EstiloRanGO.TipoBotao.PRINCIPAL);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -281,11 +271,11 @@ public class CadastroProprietario extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnPaginaInicialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaInicialActionPerformed
-        PagInicial.abrir();
+        Navegacao.substituir(this, new PagInicial());
     }//GEN-LAST:event_btnPaginaInicialActionPerformed
 
     private void btnRestaurantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRestaurantesActionPerformed
-        PagPedidos.abrir();
+        Navegacao.substituir(this, new PagPedidos());
     }//GEN-LAST:event_btnRestaurantesActionPerformed
 
     private void btnSobreNosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSobreNosActionPerformed
@@ -367,24 +357,7 @@ public class CadastroProprietario extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
+        EstiloRanGO.usarNimbus(logger);
         java.awt.EventQueue.invokeLater(() -> new CadastroProprietario().setVisible(true));
     }
 

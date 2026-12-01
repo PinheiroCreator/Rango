@@ -56,14 +56,16 @@ public class PagLogin extends JFrame {
         mensagem.setText(" ");
         entrar.setText("Continuar");
         entrar.addActionListener(this::entrarActionPerformed);
-        entrar.setBackground(new java.awt.Color(0, 51, 0));
-        entrar.setForeground(new java.awt.Color(255, 255, 255));
+        EstiloRanGO.botao(entrar, EstiloRanGO.TipoBotao.PRINCIPAL);
         voltar.setText("Voltar");
         voltar.addActionListener(this::voltarActionPerformed);
+        EstiloRanGO.botao(voltar, EstiloRanGO.TipoBotao.SECUNDARIO);
         cadastrarCliente.setText("Cadastrar cliente");
         cadastrarCliente.addActionListener(this::cadastrarClienteActionPerformed);
+        EstiloRanGO.botao(cadastrarCliente, EstiloRanGO.TipoBotao.PRINCIPAL);
         cadastrarEmpresa.setText("Cadastrar empresa");
         cadastrarEmpresa.addActionListener(this::cadastrarEmpresaActionPerformed);
+        EstiloRanGO.botao(cadastrarEmpresa, EstiloRanGO.TipoBotao.EMPRESA);
 
         javax.swing.GroupLayout painelLoginLayout = new javax.swing.GroupLayout(painelLogin);
         painelLogin.setLayout(painelLoginLayout);
@@ -164,26 +166,9 @@ public class PagLogin extends JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void entrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarActionPerformed
-        verificarAcesso();
-    }//GEN-LAST:event_entrarActionPerformed
-
-    private void voltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_voltarActionPerformed
-        dispose();
-    }//GEN-LAST:event_voltarActionPerformed
-
-    private void cadastrarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarClienteActionPerformed
-        new CadastroCliente().setVisible(true);
-    }//GEN-LAST:event_cadastrarClienteActionPerformed
-
-    private void cadastrarEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarEmpresaActionPerformed
-        new CadastroProprietario().setVisible(true);
-    }//GEN-LAST:event_cadastrarEmpresaActionPerformed
-
-    private void verificarAcesso() {
         try {
             if (controle.emailCadastrado(email.getText())) {
-                PagPedidos.abrir();
-                dispose();
+                Navegacao.substituir(this, new PagPedidos());
             } else {
                 exibirMensagem("E-mail ainda não cadastrado.");
             }
@@ -193,7 +178,19 @@ public class PagLogin extends JFrame {
             logger.log(Level.WARNING, "Falha ao consultar cadastro", erro);
             exibirMensagem("Não foi possível consultar o cadastro.");
         }
-    }
+    }//GEN-LAST:event_entrarActionPerformed
+
+    private void voltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_voltarActionPerformed
+        Navegacao.voltar(this);
+    }//GEN-LAST:event_voltarActionPerformed
+
+    private void cadastrarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarClienteActionPerformed
+        Navegacao.abrirComRetorno(this, new CadastroCliente());
+    }//GEN-LAST:event_cadastrarClienteActionPerformed
+
+    private void cadastrarEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarEmpresaActionPerformed
+        Navegacao.abrirComRetorno(this, new CadastroProprietario());
+    }//GEN-LAST:event_cadastrarEmpresaActionPerformed
 
     private void exibirMensagem(String texto) {
         mensagem.setForeground(EstiloRanGO.ERRO);

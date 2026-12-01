@@ -18,12 +18,8 @@ public class PagInicial extends javax.swing.JFrame {
     public PagInicial() {
         initComponents();
         EstiloRanGO.cabecalho(panelRango, RanGo);
-        EstiloRanGO.botao(BTNRestaurantes, true);
-        EstiloRanGO.botao(bntSaibaMais, false);
-        EstiloRanGO.botao(bntEmpresa, false);
-        EstiloRanGO.botao(bntCliente, false);
         bntCliente.setText("Entrar");
-        bntCliente.addActionListener(evento -> new PagLogin().setVisible(true));
+        bntCliente.addActionListener(evento -> Navegacao.abrirComRetorno(this, new PagLogin()));
         pack();
     }
 
@@ -72,10 +68,9 @@ public class PagInicial extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        BTNRestaurantes.setBackground(new java.awt.Color(0, 51, 0));
-        BTNRestaurantes.setForeground(new java.awt.Color(255, 255, 255));
         BTNRestaurantes.setText("Restaurantes");
         BTNRestaurantes.addActionListener(this::BTNRestaurantesActionPerformed);
+        EstiloRanGO.botao(BTNRestaurantes, EstiloRanGO.TipoBotao.PRINCIPAL);
 
         Rango.setBackground(new java.awt.Color(0, 51, 0));
         Rango.setFont(new java.awt.Font("Caladea", 1, 30)); // NOI18N
@@ -88,33 +83,24 @@ public class PagInicial extends javax.swing.JFrame {
         RanGo.setForeground(new java.awt.Color(255, 204, 0));
         RanGo.setText("RanGO");
 
-        btnPaginaInicial.setForeground(new java.awt.Color(255, 255, 255));
         btnPaginaInicial.setText("Página Inicial");
-        btnPaginaInicial.setBorderPainted(false);
-        btnPaginaInicial.setContentAreaFilled(false);
-        btnPaginaInicial.setMargin(new java.awt.Insets(4, 6, 4, 6));
         btnPaginaInicial.addActionListener(this::btnPaginaInicialActionPerformed);
+        EstiloRanGO.botao(btnPaginaInicial, EstiloRanGO.TipoBotao.NAVEGACAO);
 
-        btnRestaurantes.setForeground(new java.awt.Color(255, 255, 255));
         btnRestaurantes.setText("Restaurantes");
-        btnRestaurantes.setBorderPainted(false);
-        btnRestaurantes.setContentAreaFilled(false);
-        btnRestaurantes.setMargin(new java.awt.Insets(4, 6, 4, 6));
         btnRestaurantes.addActionListener(this::btnRestaurantesActionPerformed);
+        EstiloRanGO.botao(btnRestaurantes, EstiloRanGO.TipoBotao.NAVEGACAO);
 
-        bntEmpresa.setBackground(new java.awt.Color(0, 102, 204));
         bntEmpresa.setText("Empresa");
         bntEmpresa.addActionListener(this::bntEmpresaActionPerformed);
+        EstiloRanGO.botao(bntEmpresa, EstiloRanGO.TipoBotao.EMPRESA);
 
-        bntCliente.setBackground(new java.awt.Color(0, 153, 0));
         bntCliente.setText("Cliente");
+        EstiloRanGO.botao(bntCliente, EstiloRanGO.TipoBotao.PRINCIPAL);
 
-        btnSobreNos.setForeground(new java.awt.Color(255, 255, 255));
         btnSobreNos.setText("Sobre Nós");
-        btnSobreNos.setBorderPainted(false);
-        btnSobreNos.setContentAreaFilled(false);
-        btnSobreNos.setMargin(new java.awt.Insets(4, 6, 4, 6));
         btnSobreNos.addActionListener(this::btnSobreNosActionPerformed);
+        EstiloRanGO.botao(btnSobreNos, EstiloRanGO.TipoBotao.NAVEGACAO);
 
         javax.swing.GroupLayout panelRangoLayout = new javax.swing.GroupLayout(panelRango);
         panelRango.setLayout(panelRangoLayout);
@@ -152,10 +138,9 @@ public class PagInicial extends javax.swing.JFrame {
                 .addGap(15, 15, 15))
         );
 
-        bntSaibaMais.setBackground(new java.awt.Color(0, 51, 0));
-        bntSaibaMais.setForeground(new java.awt.Color(255, 255, 255));
         bntSaibaMais.setText("Saiba mais");
         bntSaibaMais.addActionListener(this::bntSaibaMaisActionPerformed);
+        EstiloRanGO.botao(bntSaibaMais, EstiloRanGO.TipoBotao.SECUNDARIO);
 
         labelOqFaremos.setBackground(new java.awt.Color(0, 51, 0));
         labelOqFaremos.setFont(new java.awt.Font("Inter", 1, 20)); // NOI18N
@@ -414,11 +399,11 @@ public class PagInicial extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnPaginaInicialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaInicialActionPerformed
-        PagInicial.abrir();
+        toFront();
     }//GEN-LAST:event_btnPaginaInicialActionPerformed
 
     private void btnRestaurantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRestaurantesActionPerformed
-        PagPedidos.abrir();
+        Navegacao.substituir(this, new PagPedidos());
     }//GEN-LAST:event_btnRestaurantesActionPerformed
 
     private void btnSobreNosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSobreNosActionPerformed
@@ -426,7 +411,7 @@ public class PagInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSobreNosActionPerformed
 
     private void BTNRestaurantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNRestaurantesActionPerformed
-        PagPedidos.abrir();
+        Navegacao.substituir(this, new PagPedidos());
     }//GEN-LAST:event_BTNRestaurantesActionPerformed
 
     static void mostrarSobreNos(java.awt.Component origem) {
@@ -436,20 +421,8 @@ public class PagInicial extends javax.swing.JFrame {
                 "Sobre Nós | RanGO", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }
 
-    static void abrir() {
-        for (java.awt.Frame janela : java.awt.Frame.getFrames()) {
-            if (janela instanceof PagInicial && janela.isDisplayable()) {
-                janela.setState(java.awt.Frame.NORMAL);
-                janela.setVisible(true);
-                janela.toFront();
-                return;
-            }
-        }
-        new PagInicial().setVisible(true);
-    }
-
     private void bntEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntEmpresaActionPerformed
-        new CadastroProprietario().setVisible(true);
+        Navegacao.abrirComRetorno(this, new CadastroProprietario());
     }//GEN-LAST:event_bntEmpresaActionPerformed
 
     private void bntSaibaMaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntSaibaMaisActionPerformed
@@ -460,24 +433,7 @@ public class PagInicial extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
+        EstiloRanGO.usarNimbus(logger);
         java.awt.EventQueue.invokeLater(() -> new PagInicial().setVisible(true));
     }
 

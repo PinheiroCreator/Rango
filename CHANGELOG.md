@@ -1,5 +1,71 @@
 # Histórico de alterações do RanGO
 
+## 2026-12-01
+
+- Na versão local que já estava presente no início da verificação, a Pizzaria Saturno passou a aparecer como Fechado, sem botão de acesso ao cardápio, em `PagPedidos.java` e `PagPedidos.form`.
+- O Maven compilou 30 arquivos com Java 25 e gerou o JAR. Em sessão gráfica, foram conferidos os cinco cartões fechados, a abertura do cardápio do Hanna Sushi e os três preços, o retorno à lista, os atalhos de cadastro e a validação de e-mail vazio.
+- Os controladores gravaram um cliente e um estabelecimento em PostgreSQL temporário. A consulta de e-mail distinguiu o endereço ausente do cadastrado. O banco configurado para o aplicativo não participou do teste.
+- A execução confirmou que as seis imagens dos cartões continuam ausentes. A filtragem por categoria segue sem implementação.
+
+### Tela de loja do Hanna Sushi
+
+- O modelo da Pizzaria Saturno entrou no projeto em `TelaLoja.java` e `TelaLoja.form` antes desta alteração.
+- `PagHannaSushi.java` e `PagHannaSushi.form` passaram a usar o layout do modelo, com três cartões de produtos, os mesmos preços do Hanna Sushi e um cabeçalho navegável. Página Inicial e Restaurantes retornam às respectivas telas. Sobre Nós abre o diálogo, Empresa abre o cadastro e Cliente abre o acesso de demonstração.
+- Os botões Comprar agora reproduzem a apresentação do modelo e estão desativados. A lista de restaurantes continua abrindo o Hanna Sushi pelo cartão existente.
+- Verificados o build Maven com Java 25, os textos e eventos no formulário do NetBeans e, em sessão gráfica com Nimbus, os cinco atalhos e os três preços.
+
+### Carrinho do Hanna Sushi
+
+- `Model/Carrinho.java` mantém produtos, quantidades e cálculos com `BigDecimal`. `Controle/CarrinhoControle.java` coordena as operações e mantém o carrinho em memória durante a execução.
+- `PagHannaSushi.java` e seu formulário ganharam o atalho Carrinho e botões para adicionar os três produtos. `PagCarrinho.java` exibe preços, quantidades, subtotais e total, com ações para aumentar, diminuir, remover, voltar ao cardápio e confirmar o pedido de demonstração.
+- A confirmação esvazia o carrinho. O fluxo de demonstração não grava pedidos nem cobra pagamentos.
+- O build Maven com Java 25 passou. O teste gráfico verificou carrinho vazio, inclusão dos três produtos, inclusão repetida, alteração de quantidade, remoção, totais, retorno ao cardápio, retenção ao reabrir a loja e cancelamento e confirmação da finalização.
+
+### Correção da tela e dos botões do carrinho
+
+- `PagCarrinho` passou a usar `JFrame`, com formulário do NetBeans, cabeçalho verde e opção de executar a classe diretamente.
+- Os seis botões Comprar agora nas telas Hanna Sushi e TelaLoja adicionam o produto e abrem o carrinho da loja correspondente. Os carrinhos mantêm seus itens separadamente. `TelaLoja` passou para o pacote `Visao`.
+- O Maven compilou com Java 25. O teste gráfico conferiu a execução direta, os seis botões de compra, o retorno à loja, a separação dos carrinhos, as alterações de quantidade, a remoção e a confirmação e o cancelamento da finalização. Os eventos dos três formulários foram conferidos.
+
+### Padronização da tela do carrinho
+
+- O formulário `PagCarrinho.form` adotou o cabeçalho da loja com Página Inicial, Restaurantes, Sobre Nós, Empresa e Cliente, além do fundo branco e do rodapé verde com a marca RanGO.
+- O carrinho continua usando `CarrinhoControle` para quantidades, remoção, total e finalização de demonstração em memória.
+- O build com Java 25 passou. Foram conferidos a estrutura e os eventos do formulário, o cabeçalho e o rodapé, os cinco atalhos e os fluxos de compra das duas lojas.
+
+### Simplificação do código do carrinho
+
+- O código do carrinho adotou classes com construtores e getters, laços explícitos e eventos de botão que chamam diretamente `CarrinhoControle`. A visão alimenta a tabela com `DefaultTableModel`, e os cálculos continuam no modelo.
+- Confirmados o build com Java 25 e o fluxo gráfico de ambas as lojas, incluindo totais, quantidades, remoção, navegação e finalização de demonstração.
+
+### Padronização dos botões
+
+- As oito telas passaram a usar os estilos de botão compartilhados em `EstiloRanGO`, com a paleta da TelaLoja, diferenciação por tipo de ação e estados de foco e desabilitado no Nimbus.
+- Os formulários do NetBeans registram as mesmas chamadas de estilo do Java. O build com Java 25 passou. Na sessão gráfica, foram conferidos os botões das oito telas e exercitados os atalhos Empresa e Entrar, a abertura do Hanna Sushi e a compra com retorno à loja.
+
+### Navegação com uma tela visível
+
+- A navegação entre páginas passou a ocultar ou fechar a tela anterior. Voltar, Continuar comprando e o fechamento de uma tela aberta com retorno restauram a tela de origem.
+- O Maven compilou com Java 25. O teste gráfico verificou uma única página visível por etapa no início, login, cadastros, lista de restaurantes, lojas e carrinhos.
+
+### Atalhos da TelaLoja
+
+- Página Inicial e Restaurantes passaram a trocar de tela. Empresa abre o cadastro e Cliente abre o login, ambos com retorno à loja. Sobre Nós abre o diálogo.
+- O build com Java 25 passou. O teste gráfico verificou os cinco atalhos e a compra com retorno do carrinho à TelaLoja.
+
+### Revisão de legibilidade
+
+- As classes que inicializam o Nimbus passaram a compartilhar uma configuração. O evento de Entrar contém a consulta de login, a navegação usa um laço explícito e o cadastro de cliente trata a mensagem de erro em um único bloco.
+- O carrinho soma os valores diretamente das quantidades. O build com Java 25 e as verificações de cálculo, paleta, navegação e atalhos da TelaLoja passaram.
+
+### Persistência e IDs gerados no PostgreSQL
+
+- O esquema em `banco/esquema.sql` cria as tabelas de usuários, estabelecimentos, pedidos e itens em um banco novo.
+- Cadastrar um cliente cria um objeto `Cliente`, grava o usuário e exibe o ID gerado pelo PostgreSQL. Entrar novamente mantém o cadastro. Os DAOs de cliente e estabelecimento oferecem cadastro, consulta, atualização e exclusão.
+- Finalizar no carrinho grava o pedido com status Recebido e os itens em uma transação. O carrinho só esvazia após a gravação.
+- O Maven compilou com Java 25. Em PostgreSQL temporário, foram confirmados os IDs de cliente 1, 2 e 3, consulta pelo mesmo e-mail, edição e exclusão nos dois DAOs e a gravação do pedido com quantidade e preço. O banco existente não participou do teste.
+- Seguem pendentes a autenticação por perfil, a gestão de cardápios no banco e o painel do comerciante para acompanhar e mudar o status dos pedidos.
+
 ## 2026-11-30
 
 ### Alterações locais anteriores à revisão

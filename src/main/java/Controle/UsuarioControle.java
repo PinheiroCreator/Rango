@@ -1,7 +1,7 @@
 package Controle;
 
 import Persistencia.IClienteCRUD;
-import Model.Usuario;
+import Model.Cliente;
 
 public class UsuarioControle {
 
@@ -11,11 +11,13 @@ public class UsuarioControle {
         this.crud = crud;
     }
 
-    public void incluirCliente(String nome, String cpf, String email, String telefone) throws Exception {
+    public long incluirCliente(String nome, String cpf, String email, String telefone) throws Exception {
 
         validarCliente(nome, cpf, email, telefone);
 
-        crud.incluir(new Usuario(0, cpf.trim(), nome.trim(), email.trim(), telefone.trim()));
+        Cliente cliente = new Cliente(0, cpf.trim(), nome.trim(), email.trim(), telefone.trim());
+        crud.incluir(cliente);
+        return cliente.getId();
     }
 
     public boolean emailCadastrado(String email) throws Exception {

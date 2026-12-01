@@ -39,10 +39,10 @@ public class CadastroCliente extends javax.swing.JFrame {
         EstiloRanGO.adicionarCampo(formulario, "E-mail", email);
         EstiloRanGO.adicionarCampo(formulario, "Telefone", telefone);
         JButton voltar = new JButton("Voltar");
-        EstiloRanGO.botao(salvar, true);
-        EstiloRanGO.botao(voltar, false);
+        EstiloRanGO.botao(salvar, EstiloRanGO.TipoBotao.PRINCIPAL);
+        EstiloRanGO.botao(voltar, EstiloRanGO.TipoBotao.SECUNDARIO);
         salvar.addActionListener(evento -> salvarCadastro());
-        voltar.addActionListener(evento -> dispose());
+        voltar.addActionListener(evento -> Navegacao.voltar(this));
         formulario.add(EstiloRanGO.acoes(salvar, voltar));
         EstiloRanGO.finalizar(this, salvar);
     }
@@ -79,28 +79,29 @@ public class CadastroCliente extends javax.swing.JFrame {
         String telefoneCliente = telefone.getText();
         habilitarCampos(false);
 
-        new SwingWorker<Void, Void>() {
+        new SwingWorker<Long, Void>() {
             @Override
-            protected Void doInBackground() throws Exception {
-                controle.incluirCliente(nomeCliente, cpfCliente, emailCliente, telefoneCliente);
-                return null;
+            protected Long doInBackground() throws Exception {
+                return controle.incluirCliente(nomeCliente, cpfCliente, emailCliente, telefoneCliente);
             }
 
             @Override
             protected void done() {
                 try {
-                    get();
+                    long id = get();
                     if (isDisplayable()) {
-                        JOptionPane.showMessageDialog(CadastroCliente.this, "Cliente cadastrado com sucesso.");
-                        dispose();
+                        JOptionPane.showMessageDialog(CadastroCliente.this, "Cliente cadastrado com sucesso. ID: " + id);
+                        Navegacao.voltar(CadastroCliente.this);
                     }
                 } catch (InterruptedException erro) {
                     Thread.currentThread().interrupt();
                 } catch (ExecutionException erro) {
                     Throwable causa = erro.getCause();
-                    String mensagem = causa instanceof IllegalArgumentException
-                            ? causa.getMessage() : "Não foi possível salvar o cadastro.";
-                    if (!(causa instanceof IllegalArgumentException)) {
+                    String mensagem;
+                    if (causa instanceof IllegalArgumentException) {
+                        mensagem = causa.getMessage();
+                    } else {
+                        mensagem = "Não foi possível salvar o cadastro.";
                         logger.log(java.util.logging.Level.WARNING, "Falha no cadastro de cliente", causa);
                     }
                     if (isDisplayable()) {
@@ -126,24 +127,7 @@ public class CadastroCliente extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
+        EstiloRanGO.usarNimbus(logger);
         java.awt.EventQueue.invokeLater(() -> new CadastroCliente().setVisible(true));
     }
 

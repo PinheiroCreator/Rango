@@ -2,7 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package com.mycompany.rangopoo;
+package Visao;
+
+import Controle.CarrinhoControle;
+import Model.Carrinho.Produto;
 
 /**
  *
@@ -15,8 +18,13 @@ public class TelaLoja extends javax.swing.JFrame {
     /**
      * Creates new form TelaLoja
      */
+    private final CarrinhoControle carrinho = CarrinhoControle.pizzariaSaturno();
+
     public TelaLoja() {
         initComponents();
+        jLabel9.setText("a partir de " + PagCarrinho.formatar(Produto.CALABRESA.getPreco()));
+        jLabel13.setText("a partir de " + PagCarrinho.formatar(Produto.PORTUGUESA.getPreco()));
+        jLabel17.setText("a partir de " + PagCarrinho.formatar(Produto.STROGONOFF.getPreco()));
     }
 
     /**
@@ -31,9 +39,9 @@ public class TelaLoja extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         RanGo = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
+        btnPaginaInicial = new javax.swing.JButton();
+        btnRestaurantes = new javax.swing.JButton();
+        btnSobreNos = new javax.swing.JButton();
         bntEmpresa1 = new javax.swing.JButton();
         bntCliente = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
@@ -73,20 +81,25 @@ public class TelaLoja extends javax.swing.JFrame {
         RanGo.setForeground(new java.awt.Color(255, 204, 0));
         RanGo.setText("RanGO");
 
-        jLabel5.setBackground(new java.awt.Color(0, 51, 0));
-        jLabel5.setText("Página Inicial");
+        btnPaginaInicial.setText("Página Inicial");
+        btnPaginaInicial.addActionListener(this::btnPaginaInicialActionPerformed);
+        EstiloRanGO.botao(btnPaginaInicial, EstiloRanGO.TipoBotao.NAVEGACAO);
 
-        jLabel6.setBackground(new java.awt.Color(0, 51, 0));
-        jLabel6.setText("Restaurantes");
+        btnRestaurantes.setText("Restaurantes");
+        btnRestaurantes.addActionListener(this::btnRestaurantesActionPerformed);
+        EstiloRanGO.botao(btnRestaurantes, EstiloRanGO.TipoBotao.NAVEGACAO);
 
-        jLabel7.setText("Sobre Nós");
+        btnSobreNos.setText("Sobre Nós");
+        btnSobreNos.addActionListener(this::btnSobreNosActionPerformed);
+        EstiloRanGO.botao(btnSobreNos, EstiloRanGO.TipoBotao.NAVEGACAO);
 
-        bntEmpresa1.setBackground(new java.awt.Color(0, 102, 204));
         bntEmpresa1.setText("Empresa");
         bntEmpresa1.addActionListener(this::bntEmpresa1ActionPerformed);
+        EstiloRanGO.botao(bntEmpresa1, EstiloRanGO.TipoBotao.EMPRESA);
 
-        bntCliente.setBackground(new java.awt.Color(0, 153, 0));
         bntCliente.setText("Cliente");
+        bntCliente.addActionListener(this::bntClienteActionPerformed);
+        EstiloRanGO.botao(bntCliente, EstiloRanGO.TipoBotao.PRINCIPAL);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -96,11 +109,11 @@ public class TelaLoja extends javax.swing.JFrame {
                 .addGap(47, 47, 47)
                 .addComponent(RanGo)
                 .addGap(93, 93, 93)
-                .addComponent(jLabel5)
+                .addComponent(btnPaginaInicial)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel6)
+                .addComponent(btnRestaurantes)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel7)
+                .addComponent(btnSobreNos)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
                 .addComponent(bntEmpresa1)
                 .addGap(18, 18, 18)
@@ -113,9 +126,9 @@ public class TelaLoja extends javax.swing.JFrame {
                 .addGap(32, 32, 32)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(RanGo)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel7)
+                    .addComponent(btnPaginaInicial)
+                    .addComponent(btnRestaurantes)
+                    .addComponent(btnSobreNos)
                     .addComponent(bntEmpresa1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(bntCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(36, Short.MAX_VALUE))
@@ -150,9 +163,9 @@ public class TelaLoja extends javax.swing.JFrame {
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("a partir de R$ 48,90");
 
-        jButton1.setBackground(new java.awt.Color(0, 153, 0));
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Comprar agora");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+        EstiloRanGO.botao(jButton1, EstiloRanGO.TipoBotao.PRINCIPAL);
 
         jLabel10.setForeground(new java.awt.Color(102, 102, 102));
         jLabel10.setText("Pizza composta por mussarela, ");
@@ -211,9 +224,9 @@ public class TelaLoja extends javax.swing.JFrame {
         jLabel15.setForeground(new java.awt.Color(102, 102, 102));
         jLabel15.setText("presunto, ervilha e azeitona ");
 
-        jButton2.setBackground(new java.awt.Color(0, 153, 0));
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("Comprar agora");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+        EstiloRanGO.botao(jButton2, EstiloRanGO.TipoBotao.PRINCIPAL);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -266,9 +279,9 @@ public class TelaLoja extends javax.swing.JFrame {
         jLabel19.setForeground(new java.awt.Color(102, 102, 102));
         jLabel19.setText("catupiry e batata palha");
 
-        jButton3.setBackground(new java.awt.Color(0, 153, 0));
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
         jButton3.setText("Comprar agora");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        EstiloRanGO.botao(jButton3, EstiloRanGO.TipoBotao.PRINCIPAL);
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -407,32 +420,48 @@ public class TelaLoja extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnPaginaInicialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaInicialActionPerformed
+        Navegacao.substituir(this, new PagInicial());
+    }//GEN-LAST:event_btnPaginaInicialActionPerformed
+
+    private void btnRestaurantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRestaurantesActionPerformed
+        Navegacao.substituir(this, new PagPedidos());
+    }//GEN-LAST:event_btnRestaurantesActionPerformed
+
+    private void btnSobreNosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSobreNosActionPerformed
+        PagInicial.mostrarSobreNos(this);
+    }//GEN-LAST:event_btnSobreNosActionPerformed
+
+    private void bntClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntClienteActionPerformed
+        Navegacao.abrirComRetorno(this, new PagLogin());
+    }//GEN-LAST:event_bntClienteActionPerformed
+
     private void bntEmpresa1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntEmpresa1ActionPerformed
-        // TODO add your handling code here:
+        Navegacao.abrirComRetorno(this, new CadastroProprietario());
     }//GEN-LAST:event_bntEmpresa1ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        comprar(Produto.CALABRESA);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        comprar(Produto.PORTUGUESA);
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        comprar(Produto.STROGONOFF);
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void comprar(Produto produto) {
+        carrinho.adicionar(produto);
+        PagCarrinho.abrir(this, carrinho);
+    }
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
+        EstiloRanGO.usarNimbus(logger);
         java.awt.EventQueue.invokeLater(() -> new TelaLoja().setVisible(true));
     }
 
@@ -459,9 +488,9 @@ public class TelaLoja extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
+    private javax.swing.JButton btnPaginaInicial;
+    private javax.swing.JButton btnRestaurantes;
+    private javax.swing.JButton btnSobreNos;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;

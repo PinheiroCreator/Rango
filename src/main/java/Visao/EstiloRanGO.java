@@ -5,7 +5,11 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.*;
+import javax.swing.plaf.nimbus.NimbusLookAndFeel;
 import javax.swing.text.JTextComponent;
 
 final class EstiloRanGO {
@@ -20,13 +24,81 @@ final class EstiloRanGO {
     private EstiloRanGO() {
     }
 
-    static void botao(JButton botao, boolean destaque) {
-        Color fundo = destaque ? VERDE : Color.WHITE;
-        botao.setBackground(fundo);
-        botao.setForeground(destaque ? Color.WHITE : VERDE);
-        botao.setOpaque(true);
-        botao.setFont(botao.getFont().deriveFont(Font.BOLD, 14f));
-        botao.setMargin(new java.awt.Insets(8, 14, 8, 14));
+    static void usarNimbus(Logger logger) {
+        try {
+            UIManager.setLookAndFeel(NimbusLookAndFeel.class.getName());
+        } catch (ReflectiveOperationException | UnsupportedLookAndFeelException erro) {
+            logger.log(Level.SEVERE, "Não foi possível iniciar o Nimbus.", erro);
+        }
+    }
+
+    enum TipoBotao {
+        EMPRESA(new Color(0x0066CC), Color.WHITE),
+        PRINCIPAL(new Color(0x009900), Color.BLACK),
+        CARRINHO(AMARELO, VERDE),
+        SECUNDARIO(Color.WHITE, VERDE),
+        REMOVER(ERRO, Color.WHITE),
+        NAVEGACAO(VERDE, Color.WHITE);
+
+        private final Color fundo;
+        private final Color texto;
+
+        TipoBotao(Color fundo, Color texto) {
+            this.fundo = fundo;
+            this.texto = texto;
+        }
+    }
+
+    static void botao(JButton botao, TipoBotao tipo) {
+        boolean navegacao = tipo == TipoBotao.NAVEGACAO;
+        botao.setBackground(tipo.fundo);
+        botao.setForeground(tipo.texto);
+        botao.setMargin(new Insets(4, 8, 4, 8));
+        if (UIManager.getLookAndFeel() instanceof NimbusLookAndFeel) {
+            aplicarPinturaNimbus(botao, tipo);
+            return;
+        }
+        botao.setContentAreaFilled(!navegacao);
+        botao.setOpaque(false);
+        if (tipo == TipoBotao.SECUNDARIO) {
+            botao.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(VERDE),
+                    BorderFactory.createEmptyBorder(4, 8, 4, 8)));
+        }
+    }
+
+    private static void aplicarPinturaNimbus(JButton botao, TipoBotao tipo) {
+        boolean navegacao = tipo == TipoBotao.NAVEGACAO;
+        Color fundoInativo = new Color(0xE4E9E3);
+        Color textoInativo = new Color(0x4D5B4F);
+        Painter<JComponent> pintura = (g, componente, largura, altura) -> {
+            boolean habilitado = componente.isEnabled();
+            if (!navegacao) {
+                g.setColor(habilitado ? tipo.fundo : fundoInativo);
+                g.fillRoundRect(0, 0, largura, altura, 8, 8);
+            }
+            if (tipo == TipoBotao.SECUNDARIO || botao.getModel().isRollover() || botao.hasFocus()) {
+                g.setColor(habilitado ? tipo.texto : textoInativo);
+                g.drawRoundRect(1, 1, largura - 3, altura - 3, 7, 7);
+            }
+            if (botao.hasFocus() || botao.getModel().isPressed()) {
+                g.setColor(tipo.texto);
+                g.drawRoundRect(3, 3, largura - 7, altura - 7, 5, 5);
+            }
+        };
+
+        UIDefaults ajustes = new UIDefaults();
+        // Troca a pintura dos estados do Nimbus, incluindo foco e botão pressionado.
+        for (Object chave : UIManager.getLookAndFeelDefaults().keySet()) {
+            String nome = chave.toString();
+            if (nome.startsWith("Button[") && nome.endsWith(".backgroundPainter")) {
+                ajustes.put(nome, pintura);
+            }
+        }
+        ajustes.put("Button[Disabled].textForeground", textoInativo);
+        botao.putClientProperty("Nimbus.Overrides", ajustes);
+        botao.setContentAreaFilled(true);
+        botao.setOpaque(false);
     }
 
     static void campo(JTextComponent campo) {
@@ -41,7 +113,7 @@ final class EstiloRanGO {
         marca.setForeground(AMARELO);
         for (JLabel rotulo : rotulos) {
             rotulo.setAlignmentX(JComponent.LEFT_ALIGNMENT);
-        rotulo.setForeground(Color.WHITE);
+            rotulo.setForeground(Color.WHITE);
         }
     }
 

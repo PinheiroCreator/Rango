@@ -58,7 +58,7 @@ public class Usuario {
     }
     public Usuario() {
     }
-    public Usuario (int id,String cpf, String nome, String email, String telefone) {
+    public Usuario (long id,String cpf, String nome, String email, String telefone) {
 
         this.id = id;
         this.cpf = cpf;

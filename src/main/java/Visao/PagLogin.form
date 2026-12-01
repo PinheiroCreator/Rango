@@ -205,16 +205,13 @@
             <Component class="javax.swing.JButton" name="entrar">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Continuar" />
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color red="00" green="33" blue="00" type="rgb" />
-                </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color red="ff" green="ff" blue="ff" type="rgb" />
-                </Property>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="entrarActionPerformed" />
               </Events>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="EstiloRanGO.botao(entrar, EstiloRanGO.TipoBotao.PRINCIPAL);"/>
+              </AuxValues>
             </Component>
             <Component class="javax.swing.JButton" name="voltar">
               <Properties>
@@ -223,6 +220,9 @@
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="voltarActionPerformed" />
               </Events>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="EstiloRanGO.botao(voltar, EstiloRanGO.TipoBotao.SECUNDARIO);"/>
+              </AuxValues>
             </Component>
             <Component class="javax.swing.JButton" name="cadastrarCliente">
               <Properties>
@@ -231,6 +231,9 @@
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cadastrarClienteActionPerformed" />
               </Events>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="EstiloRanGO.botao(cadastrarCliente, EstiloRanGO.TipoBotao.PRINCIPAL);"/>
+              </AuxValues>
             </Component>
             <Component class="javax.swing.JButton" name="cadastrarEmpresa">
               <Properties>
@@ -239,6 +242,9 @@
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cadastrarEmpresaActionPerformed" />
               </Events>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="EstiloRanGO.botao(cadastrarEmpresa, EstiloRanGO.TipoBotao.EMPRESA);"/>
+              </AuxValues>
             </Component>
           </SubComponents>
         </Container>
