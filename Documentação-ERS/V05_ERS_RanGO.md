@@ -148,21 +148,22 @@ Alunos:  Matheus Henrique, Matheus Pinheiro, Beatriz Souza
 ## 	Definições, Siglas e Abreviações
 
 
-Os termos a seguir são utilizados nesta especificação para descrever os participantes, os cadastros e as funcionalidades da versão desktop do RanGO. 
+Os termos, as siglas e as abreviações utilizados nesta especificação são definidos a seguir.
 
-
-| **Termo / Sigla** | **Significado no projeto** |
-| :-: | :-: |
-| **RanGO (Rango Goiano)** | Nome da aplicação desenvolvida para facilitar a consulta a estabelecimentos alimentícios da região e aos seus cardápios. |
-| **ERS** | Especificação de Requisitos de Sistema. Documento que descreve o escopo, os requisitos e o comportamento esperado do RanGO. |
-| **Cliente** | Pessoa física que realiza seu cadastro no RanGO. O termo \*consumidor\* também é utilizado no documento para descrever quem consulta os restaurantes e seus cardápios. |
-| **Estabelecimento** | Negócio do ramo alimentício, como restaurante, pizzaria ou lanchonete. Seu responsável informa os dados de identificação e contato no cadastro. |
-| **CPF** | Cadastro de Pessoas Físicas. O número do CPF é utilizado para identificar o cliente no cadastro. |
-| **CNPJ** | Cadastro Nacional da Pessoa Jurídica. O número do CNPJ é utilizado para identificar o estabelecimento no cadastro. |
-| **Razão Social ** | Nome empresarial registrado que identifica a pessoa jurídica responsável pelo estabelecimento. |
-| **Nome Fantasia** | Nome comercial pelo qual o estabelecimento se apresenta ao público. |
-| **Acesso de Demonstração** | Forma de acesso utilizada na apresentação do RanGO, na qual o cliente informa e-mail e senha para prosseguir à lista de restaurantes. |
-| **Cardapio demonstrativo ** | Conjunto de produtos apresentados como exemplo na aplicação, com informações como descrição, tamanho da porção e preço. |
+**RanGO** - Rango Goiano, nome da aplicação desktop de consulta a estabelecimentos alimentícios e seus cardápios.  
+**PI** - Projeto Integrador.  
+**ERS** - Especificação de Requisitos de Sistema.  
+**IEEE** - Institute of Electrical and Electronics Engineers, entidade que publicou a norma IEEE 830, utilizada como referência para a estrutura da ERS.  
+**ID** - Identificador atribuído a um item da especificação.  
+**HU** - História de Usuário. Descreve uma necessidade do usuário e o objetivo que ele pretende alcançar.  
+**RF** - Requisito Funcional. Define uma ação que o sistema deve executar.  
+**RQ** - Requisito de Qualidade ou Não Funcional. Define uma condição de qualidade que o sistema deve atender, como a legibilidade do cardápio.  
+**RD** - Regra de Domínio. Define uma regra do negócio, como o vínculo entre um cardápio e seu estabelecimento.  
+**RT** - Restrição. Identifica um limite ou uma condição que o projeto deve respeitar.  
+**DD** - Descrição dos Dados do Sistema. Identifica os quadros que especificam os campos, os tipos e os formatos dos dados.  
+**UC** - Caso de Uso (*Use Case*). Descreve a interação entre um usuário e o sistema para atingir um objetivo.  
+**CPF** - Cadastro de Pessoas Físicas. Número utilizado para identificar o cliente.  
+**CNPJ** - Cadastro Nacional da Pessoa Jurídica. Número utilizado para identificar o estabelecimento.
 
 
 
@@ -236,14 +237,6 @@ O teclado permite preencher os campos de cadastro e informar e-mail e senha na t
 
 	A aplicação se comunica com o sistema de gerenciamento de banco de dados PostgreSQL por meio da interface JDBC (*Java Database Connectivity*) e do driver do PostgreSQL. Essa integração permite gravar os dados de clientes e estabelecimentos e consultar o e-mail informado pelo cliente na tela de acesso de demonstração.
 
-
-
-
-
-
-
-
-
 ### Interfaces de comunicação
 
 
@@ -257,12 +250,6 @@ A comunicação depende da disponibilidade do serviço PostgreSQL no endereço e
 **A versão desktop do RanGO utiliza memória principal (RAM) para executar a aplicação Java, manter as janelas abertas e exibir os formulários, a lista de restaurantes e os cardápios demonstrativos. A especificação atual não estabelece uma quantidade mínima de RAM nem um limite máximo de consumo para essas operações.**
 
 Quanto ao armazenamento em disco, é necessário espaço para os arquivos da aplicação e, no equipamento que hospeda o PostgreSQL, para os dados de clientes e estabelecimentos. O espaço ocupado pelo banco de dados varia conforme o volume de registros. A capacidade mínima de armazenamento para esta versão permanece sem definição.
-
-
-
-
-
-
 
 
 ### 	Operações
@@ -289,7 +276,6 @@ Acesso do cliente. O formulário solicita e-mail e senha para continuar.
 
 ## Funções do produto/sistema
 
-
 *A versão desktop do RanGO contempla cinco funções principais, voltadas ao cadastro de clientes e estabelecimentos e à consulta de opções de alimentação.*
 
 
@@ -307,12 +293,6 @@ Acesso do cliente. O formulário solicita e-mail e senha para continuar.
 
 5. **Consulta a cardápios demonstrativos: **Permite visualizar os produtos dos estabelecimentos que possuem cardápio demonstrativo. Cada item apresenta nome, descrição, porção e preço, permitindo ao consumidor comparar as opções de refeição.
 
-
-
-
-
-
-
 ## 	Características dos usuários
 
 
@@ -322,7 +302,11 @@ O RanGO atende a dois perfis de usuário: o consumidor que deseja conhecer as op
 
 **	Responsável pelo estabelecimento:** É a pessoa que realiza o cadastro do negócio e dispõe das informações comerciais necessárias para preencher o formulário. Precisa distinguir a razão social do nome fantasia, informar o CNPJ e o telefone e selecionar a categoria que representa a atividade do estabelecimento. Para esse perfil, é importante que cada campo identifique com clareza o dado solicitado.
 
-	As tarefas previstas exigem habilidades básicas de uso do computador, como digitar informações, selecionar opções e navegar entre telas. Como a familiaridade com aplicações desktop pode variar entre os usuários, os formulários devem utilizar rótulos claros e as mensagens devem indicar o resultado de cada ação em linguagem acessível.
+As tarefas previstas exigem habilidades básicas de uso do computador, como digitar informações, selecionar opções e navegar entre telas. Como a familiaridade com aplicações desktop pode variar entre os usuários, os formulários devem utilizar rótulos claros e as mensagens devem indicar o resultado de cada ação em linguagem acessível.
+
+
+
+
 
 
 # Requisitos Específicos
@@ -562,6 +546,8 @@ As regras a seguir aplicam-se ao cadastro, ao acesso de demonstração e à cons
 | O CPF identifica a pessoa física e o e-mail e a senha são utilizados no acesso demonstrativo. Origem: HU001, HU003. |
 
 
+
+
 | **Identificador** |  | **Nome** |  |  |  |
 | - | - | - | - | - | - |
 | RD002 |  | Identificação comercial |
@@ -589,6 +575,7 @@ As regras a seguir aplicam-se ao cadastro, ao acesso de demonstração e à cons
 | O acesso pela tela de demonstração exige o e-mail do cliente e a senha correspondente. Origem: HU003, HU006. |
 
 
+
 | **Identificador** |  | **Nome** |  |  |  |
 | - | - | - | - | - | - |
 | RD005 |  | Vínculo do cardápio |
@@ -605,6 +592,15 @@ As regras a seguir aplicam-se ao cadastro, ao acesso de demonstração e à cons
 | Essencial |  | Matheus H. |
 | **Descrição** |
 | O preço em reais corresponde à porção descrita. Quando o valor é inicial, o cardápio informa “a partir de”. Origem: HU005, HU008. |
+
+
+
+
+
+
+
+
+
 
 
 ## Restrições
@@ -625,6 +621,15 @@ As regras a seguir aplicam-se ao cadastro, ao acesso de demonstração e à cons
 | Essencial |  | Matheus H. |
 | **Descrição** |
 | O cadastro e a consulta de e-mail dependem de conexão JDBC com uma instância PostgreSQL configurada para o RanGO. Origem: HU001, HU002, HU003, HU006. |
+
+
+
+
+
+
+
+
+
 
 
 | **Identificador** |  | **Nome** |  |  |  |
