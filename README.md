@@ -40,16 +40,33 @@ Crie um banco PostgreSQL vazio e carregue o esquema:
 
 ```sh
 createdb rango
-psql -d rango -v ON_ERROR_STOP=1 -f banco/esquema.sql
+psql -d rango -v ON_ERROR_STOP=1 -f src/main/resources/Model/esquema.sql
 ```
 
 Configure `RANGO_DB_URL` com o endereço JDBC do banco, `RANGO_DB_USER` com o usuário e `RANGO_DB_PASSWORD` com a senha antes de iniciar o RanGO. O script é para um banco novo. Em uma instalação que já tem dados, preserve as tabelas existentes e adapte o esquema antes de executar a aplicação.
 
 Em um banco novo, o primeiro cliente tem ID 1. O PostgreSQL gera o ID no cadastro. Entrar novamente não cria outro registro. A sequência pode pular números após uma tentativa de gravação que falhe e não reutiliza IDs de registros excluídos.
 
+### Executar o aplicativo
+
+Use JDK 25, Maven, PostgreSQL e uma sessão gráfica. Após criar a base e configurar as variáveis acima, execute na raiz do projeto:
+
+```sh
+mvn compile
+java -cp "target/classes:$HOME/.m2/repository/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar" Visao.PagInicial
+```
+
+Para carregar e consultar dados fictícios em uma base de demonstração já criada com o esquema:
+
+```sh
+psql -d rango -v ON_ERROR_STOP=1 -f src/main/resources/Model/demonstracao.sql
+```
+
+O cliente criado pelo SQL serve para consulta. Cadastre um cliente pela interface para demonstrar login com senha, ou ative a senha do cliente de exemplo pelo procedimento abaixo. O [guia de apresentação](GUIA_APRESENTACAO.md#modelagem-de-dados-do-mvp-entregue) contém o DER, o modelo lógico e o roteiro de demonstração.
+
 ### Login de cadastros anteriores
 
-Em bancos criados antes do login com senha, aplique `banco/001_senha_cliente.sql` uma vez. Para atribuir uma senha a um cadastro antigo, execute no terminal, a partir da raiz do projeto e com o banco correto configurado:
+Em bancos criados antes do login com senha, aplique `src/main/resources/Model/001_senha_cliente.sql` uma vez. Para atribuir uma senha a um cadastro antigo, execute no terminal, a partir da raiz do projeto e com o banco correto configurado:
 
 ```sh
 java -cp "target/classes:$HOME/.m2/repository/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar" Controle.AtivarSenhaCliente

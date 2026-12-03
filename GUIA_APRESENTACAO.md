@@ -2402,7 +2402,7 @@ public final class Tema {
 
 Cria o banco lógico do aplicativo dentro da conexão selecionada. `IDENTITY` gera IDs, `PRIMARY KEY` identifica cada linha, `UNIQUE` impede duplicatas e `REFERENCES` liga os itens ao pedido. O pedido recebe o status inicial `Recebido`.
 
-[Abrir esquema.sql](banco/esquema.sql)
+[Abrir esquema.sql](src/main/resources/Model/esquema.sql)
 
 
 ```sql
@@ -2455,7 +2455,7 @@ COMMIT;
 
 Adiciona a coluna de hash ao banco que já existia. `IF NOT EXISTS` permite executar a mesma migração mesmo se a coluna já tiver sido criada.
 
-[Abrir 001_senha_cliente.sql](banco/001_senha_cliente.sql)
+[Abrir 001_senha_cliente.sql](src/main/resources/Model/001_senha_cliente.sql)
 
 
 ```sql
@@ -2534,3 +2534,75 @@ Registra as mudanças e as verificações feitas no projeto por data.
 Explica como registrar alterações sem perder o histórico do projeto.
 
 [Abrir AGENTS.md](AGENTS.md)
+
+## Modelagem de dados do MVP entregue
+
+O MER original do brModelo inclui endereços e relacionamentos do escopo proposto. O DER abaixo descreve as tabelas do PostgreSQL usadas no MVP. Nele, o pedido guarda o nome da loja em texto, e o item guarda nome e preço do produto no momento da compra. Usuário e estabelecimento têm cadastros próprios. A chave estrangeira implementada liga os itens ao pedido.
+
+```mermaid
+erDiagram
+    USUARIO {
+        bigint id PK
+        varchar cpf UK
+        text nome
+        text email
+        varchar telefone
+        text senha_hash
+    }
+    ESTABELECIMENTO {
+        bigint id PK
+        varchar cnpj UK
+        text nomeFantasia
+        text razaoSocial
+        varchar telefone
+        text descricao
+        text categoria
+        boolean aberto
+    }
+    PEDIDO {
+        bigint id PK
+        text loja
+        numeric total
+        text status
+        timestamptz criado_em
+    }
+    ITEM_PEDIDO {
+        bigint pedido_id PK, FK
+        text produto PK
+        integer quantidade
+        numeric preco_unitario
+    }
+    PEDIDO ||--o{ ITEM_PEDIDO : contém
+```
+
+### Modelo lógico relacional
+
+| Relação | Chaves | Regras |
+|---|---|---|
+| `usuario(id, cpf, nome, email, telefone, senha_hash)` | PK `id`, CPF único | E-mail único após remover espaços externos e converter para minúsculas. O hash pode ficar vazio antes da ativação de uma conta. |
+| `estabelecimento(id, cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto)` | PK `id`, CNPJ único | Categoria obrigatória no banco. Descrição vazia e estabelecimento fechado são os valores padrão. |
+| `pedido(id, loja, total, status, criado_em)` | PK `id` | Total não negativo. Status limitado a Recebido, Em preparo e Entregue. Novos pedidos recebem o status Recebido. |
+| `item_pedido(pedido_id, produto, quantidade, preco_unitario)` | PK composta `(pedido_id, produto)`, FK `pedido_id → pedido.id` | Quantidade positiva, preço não negativo e exclusão em cascata com o pedido. |
+
+Cada linha de item pertence a um pedido. O banco admite zero ou mais itens por pedido. No aplicativo, o controlador exige um carrinho com pelo menos um item e o DAO grava pedido e itens na mesma transação. O nome e o preço guardados no item preservam o que foi comprado.
+
+### Roteiro para demonstrar
+
+1. Siga as instruções do [README](README.md) para criar a base de demonstração e abrir a aplicação.
+2. Cadastre um cliente de teste na interface, faça login e confira que o cadastro continua com o mesmo ID.
+3. Cadastre um estabelecimento e consulte o registro no PostgreSQL.
+4. Abra o Hanna Sushi, adicione dois produtos ao carrinho e finalize. Confira o status Recebido, o total e os itens gravados usando a consulta de exemplo em [demonstracao.sql](src/main/resources/Model/demonstracao.sql), filtrando pelo nome da loja usada.
+
+### Evidências de verificação em 03/12/2026
+
+| Verificação | Resultado observado |
+|---|---|
+| Build com JDK 25 | `mvn test` terminou com `BUILD SUCCESS`. |
+| Execução do README | A sessão gráfica abriu a janela Tela Inicial da classe `Visao.PagInicial`. |
+| Criação da base PostgreSQL 18.6 e carga de demonstração | Esquema aplicado em base temporária. O pedido fictício ficou como Recebido e o total do pedido e dos itens foi R$ 37,50. A segunda execução não duplicou os registros. |
+| Cadastro e autenticação pelo controlador | Senha correta aceita, incorreta rejeitada e ID do cadastro preservado após o login. |
+| Cadastro de estabelecimento pelo controlador | A consulta encontrou o estabelecimento cadastrado. |
+| Finalização do carrinho pelo controlador | Pedido gravado com status Recebido, dois produtos e três unidades. Soma dos itens igual ao total gravado. O carrinho ficou vazio após a confirmação. |
+| Integridade e transação | O PostgreSQL rejeitou quantidade zero, e a consulta confirmou que o pedido correspondente foi desfeito. |
+
+Os testes de integração chamaram os controladores Java com dados fictícios e uma instância temporária do PostgreSQL. O roteiro acima descreve os mesmos fluxos pela interface gráfica para a apresentação.

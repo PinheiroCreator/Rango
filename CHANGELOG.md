@@ -1,5 +1,17 @@
 # Histórico de alterações do RanGO
 
+## 2026-12-03
+
+- Adicionado diagrama de classes em Mermaid para documentar o domínio e as dependências dos fluxos de login, cadastro e finalização do carrinho.
+- Adicionada versão editável do diagrama de classes em draw.io, com os mesmos elementos e relações.
+- O diagrama em draw.io ganhou páginas para login e cadastros, carrinho e pedidos e classes do domínio. A página completa foi mantida.
+- As associações receberam multiplicidades em UML nas páginas do Draw.io e na versão em Mermaid.
+- Aumentado o espaçamento entre as classes e redesenhadas as conexões para contornar as caixas e usar pontos de entrada distintos.
+- Documentados o DER e o modelo lógico do MVP, a execução do aplicativo e o roteiro de demonstração. Adicionado script SQL com dados fictícios e consulta de conferência.
+- Validado o build com JDK 25, a abertura da tela inicial pelo comando do README e, em PostgreSQL 18.6 temporário, a carga repetida sem duplicatas, o login, o cadastro de estabelecimento, a gravação de pedido e itens e o rollback para quantidade inválida.
+
+- Os scripts de criação do esquema e de migração de senha passaram da pasta `banco` na raiz para os recursos do Model. O README e o guia de apresentação apontam para os novos caminhos.
+
 ## 2026-12-01
 
 - Na versão local que já estava presente no início da verificação, a Pizzaria Saturno passou a aparecer como Fechado, sem botão de acesso ao cardápio, em `PagPedidos.java` e `PagPedidos.form`.
