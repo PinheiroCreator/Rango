@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- A Pizzaria Saturno passou a aparecer como Aberto no cartão da lista de restaurantes, com a indicação verde no Java e no formulário.
+- Removidos os filtros sem ação da lista de restaurantes. O cartão Pizzaria Saturno ganhou um botão para abrir o cardápio com retorno à lista. Conferidos a compilação e o cálculo do layout com o novo botão.
 - Adicionado login de estabelecimento com CNPJ e senha, senha no cadastro e comando para ativar contas antigas. O painel passou a exibir apenas a loja autenticada e omite pedidos de lojas homônimas. Validados autenticação, ativação e filtro em PostgreSQL temporário. A coluna de senha foi adicionada ao banco local Rango.
 - Corrigido no painel de estabelecimento e no formulário do NetBeans o espaçamento inválido do cabeçalho que interrompia a abertura da tela. Verificados o cálculo do layout Swing e a compilação com JDK 25.
 - Adaptado o painel de estabelecimento ao padrão de telas Swing do NetBeans, com arquivo `.form`, `initComponents` e eventos nomeados. Conferidos os componentes e eventos do formulário e a compilação com JDK 25.
