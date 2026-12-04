@@ -11,10 +11,19 @@ public class EstabelecimentoDAO implements IEstabelecimentoCRUD {
 
     @Override
     public void incluir(Estabelecimento estabelecimento) throws Exception {
-        String sql = "INSERT INTO Estabelecimento(cnpj,nomeFantasia,razaoSocial,telefone,descricao,categoria,aberto) VALUES(?,?,?,?,?,?,?) RETURNING id";
+        incluir(estabelecimento, null);
+    }
+
+    @Override
+    public void incluir(Estabelecimento estabelecimento, String senha) throws Exception {
+        String sql = """
+                INSERT INTO estabelecimento(cnpj,nomeFantasia,razaoSocial,telefone,descricao,categoria,aberto,senha)
+                VALUES(?,?,?,?,?,?,?,?) RETURNING id
+                """;
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             preencher(comando, estabelecimento);
+            comando.setString(8, senha);
             try (ResultSet resultado = comando.executeQuery()) {
                 resultado.next();
                 estabelecimento.setId(resultado.getLong("id"));
@@ -33,15 +42,43 @@ public class EstabelecimentoDAO implements IEstabelecimentoCRUD {
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             comando.setLong(1, id);
-            try (ResultSet resultado = comando.executeQuery()) {
-                if (!resultado.next()) {
-                    return null;
-                }
-                return new Estabelecimento(resultado.getLong("id"), resultado.getString("nomeFantasia"),
-                        resultado.getString("razaoSocial"), resultado.getString("telefone"),
-                        resultado.getString("descricao"), resultado.getBoolean("aberto"),
-                        CategoriaEstabelecimento.valueOf(resultado.getString("categoria")), resultado.getString("cnpj"));
+            return lerEstabelecimento(comando);
+        }
+    }
+
+    @Override
+    public Estabelecimento autenticar(String cnpj, String senha) throws SQLException {
+        String sql = """
+                SELECT id, cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto
+                FROM estabelecimento WHERE cnpj = ? AND senha = ?
+                """;
+        try (Connection conexao = conexaoBD.getConexao();
+             PreparedStatement comando = conexao.prepareStatement(sql)) {
+            comando.setString(1, cnpj);
+            comando.setString(2, senha);
+            return lerEstabelecimento(comando);
+        }
+    }
+
+    public boolean ativarSenha(String cnpj, String senha) throws SQLException {
+        String sql = "UPDATE estabelecimento SET senha = ? WHERE cnpj = ? AND senha IS NULL";
+        try (Connection conexao = conexaoBD.getConexao();
+             PreparedStatement comando = conexao.prepareStatement(sql)) {
+            comando.setString(1, senha);
+            comando.setString(2, cnpj);
+            return comando.executeUpdate() == 1;
+        }
+    }
+
+    private Estabelecimento lerEstabelecimento(PreparedStatement comando) throws SQLException {
+        try (ResultSet resultado = comando.executeQuery()) {
+            if (!resultado.next()) {
+                return null;
             }
+            return new Estabelecimento(resultado.getLong("id"), resultado.getString("nomeFantasia"),
+                    resultado.getString("razaoSocial"), resultado.getString("telefone"),
+                    resultado.getString("descricao"), resultado.getBoolean("aberto"),
+                    CategoriaEstabelecimento.valueOf(resultado.getString("categoria")), resultado.getString("cnpj"));
         }
     }
 

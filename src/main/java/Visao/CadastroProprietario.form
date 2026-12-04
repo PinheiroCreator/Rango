@@ -146,6 +146,11 @@
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="CBXCategoria" min="-2" pref="234" max="-2" attributes="0"/>
                               </Group>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Component id="rotuloSenha" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                                  <Component id="senha" max="32767" attributes="0"/>
+                              </Group>
                               <Component id="BTNSalvarProprietario" alignment="0" min="-2" pref="111" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -187,7 +192,12 @@
                       <Component id="CBXCategoria" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                       <Component id="jLabel4" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace min="-2" pref="82" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="rotuloSenha" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="senha" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                   <Component id="BTNSalvarProprietario" min="-2" pref="49" max="-2" attributes="0"/>
                   <EmptySpace min="0" pref="239" max="32767" attributes="0"/>
               </Group>
@@ -380,6 +390,12 @@
         </Component>
         <Component class="javax.swing.JTextField" name="TXTFCnpj">
         </Component>
+        <Component class="javax.swing.JLabel" name="rotuloSenha">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Senha"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JPasswordField" name="senha"/>
         <Component class="javax.swing.JButton" name="BTNSalvarProprietario">
           <Properties>
             <Property name="text" type="java.lang.String" value="Salvar"/>

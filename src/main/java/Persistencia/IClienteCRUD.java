@@ -4,9 +4,9 @@ import Model.Cliente;
 
 public interface IClienteCRUD {
 
-    void incluir(Cliente cliente, String senhaHash) throws Exception;
+    void incluir(Cliente cliente, String senha) throws Exception;
 
-    String buscarSenhaHash(String email) throws Exception;
+    String buscarSenha(String email) throws Exception;
 
     Cliente buscar(long id) throws Exception;
 

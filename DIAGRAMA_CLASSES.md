@@ -32,7 +32,6 @@ classDiagram
             +getTotal() BigDecimal
             +finalizar() Pedido
         }
-        class Senha
     }
 
     namespace Model {
@@ -117,7 +116,6 @@ classDiagram
 
     UsuarioControle --> "1" IClienteCRUD
     UsuarioControle ..> Cliente : cria
-    UsuarioControle ..> Senha
     EstabelecimentoControle --> "1" IEstabelecimentoCRUD
     EstabelecimentoControle ..> Estabelecimento : cria
     CarrinhoControle *-- "1" Carrinho

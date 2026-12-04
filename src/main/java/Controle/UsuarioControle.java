@@ -17,11 +17,11 @@ public class UsuarioControle {
             throw new IllegalArgumentException("Informe uma senha.");
         }
         Cliente cliente = new Cliente(0, cpf.trim(), nome.trim(), email.trim(), telefone.trim());
-        crud.incluir(cliente, Senha.proteger(senha));
+        crud.incluir(cliente, new String(senha));
     }
 
     public boolean autenticar(String email, char[] senha) throws Exception {
-        return Senha.confere(senha, crud.buscarSenhaHash(email.trim()));
+        return new String(senha).equals(crud.buscarSenha(email.trim()));
     }
 
     private void validarCliente(String nome, String cpf, String email, String telefone) {

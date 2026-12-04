@@ -422,7 +422,7 @@ public class PagInicial extends javax.swing.JFrame {
     }
 
     private void bntEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntEmpresaActionPerformed
-        Navegacao.abrirComRetorno(this, new CadastroProprietario());
+        Navegacao.abrirComRetorno(this, new LoginEstabelecimento());
     }//GEN-LAST:event_bntEmpresaActionPerformed
 
     private void bntSaibaMaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntSaibaMaisActionPerformed

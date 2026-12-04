@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<indexing>
+ <object alt="" name="Figura1" object_type="graphic"/>
+ <paragraph index="15" node_type="writer">‘BANCO DE DADOS - SQL</paragraph>
+ <paragraph index="20" node_type="writer">PROJETO INTEGRADOR</paragraph>
+ <paragraph index="22" node_type="writer">RANGO</paragraph>
+ <paragraph index="29" node_type="writer">Matheus Pinheiro, Beatriz Nascimento, Matheus Henrique</paragraph>
+ <paragraph index="32" node_type="writer">MODELO CONCEITUAL – MER</paragraph>
+ <paragraph index="56" node_type="writer">Modelo Lógico </paragraph>
+ <paragraph index="57" node_type="writer">Usuario (id, cpf, nome_completo, email, telefone, perfil, senha_hash) </paragraph>
+ <paragraph index="59" node_type="writer">Endereco (id, rua, numero, bairro, cidade, estado, cep, complemento, cliente_id, perfil_cliente) </paragraph>
+ <paragraph index="60" node_type="writer">(cliente_id, perfil_cliente) referencia Usuario(id, perfil) </paragraph>
+ <paragraph index="62" node_type="writer">Estabelecimento (id, cnpj, nome_fantasia, razao_social, telefone, descricao, categoria, aberto, proprietario_id, perfil_proprietario, endereco_id) </paragraph>
+ <paragraph index="63" node_type="writer">(proprietario_id, perfil_proprietario) referencia Usuario</paragraph>
+ <paragraph index="64" node_type="writer">(id, perfil) endereco_id referencia Endereco(id) </paragraph>
+ <paragraph index="66" node_type="writer">Produto (id, estabelecimento_id, nome, descricao, porcao, preco, disponivel) </paragraph>
+ <paragraph index="67" node_type="writer">estabelecimento_id referencia Estabelecimento(id) </paragraph>
+ <paragraph index="69" node_type="writer">Pedido (id, cliente_id, perfil_cliente, estabelecimento_id, criado_em, status, primeiro_item) </paragraph>
+ <paragraph index="70" node_type="writer">(cliente_id, perfil_cliente) referencia Usuario(id, perfil) </paragraph>
+ <paragraph index="71" node_type="writer">estabelecimento_id referencia Estabelecimento(id) </paragraph>
+ <paragraph index="72" node_type="writer">(id, primeiro_item) referencia Item_Pedido(pedido_id, numero_item)</paragraph>
+ <paragraph index="79" node_type="writer">Modelo Fisico</paragraph>
+ <paragraph index="81" node_type="writer">CREATE TABLE usuario (</paragraph>
+ <paragraph index="82" node_type="writer">    id SERIAL PRIMARY KEY,</paragraph>
+ <paragraph index="83" node_type="writer">    cpf VARCHAR(14) NOT NULL UNIQUE,</paragraph>
+ <paragraph index="84" node_type="writer">    nome VARCHAR(100) NOT NULL,</paragraph>
+ <paragraph index="85" node_type="writer">    email VARCHAR(100) NOT NULL UNIQUE,</paragraph>
+ <paragraph index="86" node_type="writer">    telefone VARCHAR(20) NOT NULL</paragraph>
+ <paragraph index="87" node_type="writer">);</paragraph>
+ <paragraph index="89" node_type="writer">CREATE TABLE cliente (</paragraph>
+ <paragraph index="90" node_type="writer">    id INTEGER PRIMARY KEY,</paragraph>
+ <paragraph index="91" node_type="writer">    FOREIGN KEY (id) REFERENCES usuario(id)</paragraph>
+ <paragraph index="92" node_type="writer">);</paragraph>
+ <paragraph index="94" node_type="writer">CREATE TABLE proprietario (</paragraph>
+ <paragraph index="95" node_type="writer">    id INTEGER PRIMARY KEY,</paragraph>
+ <paragraph index="96" node_type="writer">    FOREIGN KEY (id) REFERENCES usuario(id)</paragraph>
+ <paragraph index="97" node_type="writer">);</paragraph>
+ <paragraph index="99" node_type="writer">CREATE TABLE endereco (</paragraph>
+ <paragraph index="100" node_type="writer">    id SERIAL PRIMARY KEY,</paragraph>
+ <paragraph index="101" node_type="writer">    rua VARCHAR(100) NOT NULL,</paragraph>
+ <paragraph index="102" node_type="writer">    numero VARCHAR(10) NOT NULL,</paragraph>
+ <paragraph index="103" node_type="writer">    bairro VARCHAR(100) NOT NULL,</paragraph>
+ <paragraph index="104" node_type="writer">    cidade VARCHAR(100) NOT NULL,</paragraph>
+ <paragraph index="105" node_type="writer">    estado VARCHAR(2) NOT NULL,</paragraph>
+ <paragraph index="106" node_type="writer">    cep VARCHAR(9) NOT NULL,</paragraph>
+ <paragraph index="107" node_type="writer">    complemento VARCHAR(100),</paragraph>
+ <paragraph index="108" node_type="writer">    id_cliente INTEGER,</paragraph>
+ <paragraph index="109" node_type="writer">    FOREIGN KEY (id_cliente) REFERENCES cliente(id)</paragraph>
+ <paragraph index="110" node_type="writer">);</paragraph>
+ <paragraph index="112" node_type="writer">CREATE TABLE estabelecimento (</paragraph>
+ <paragraph index="113" node_type="writer">    id SERIAL PRIMARY KEY,</paragraph>
+ <paragraph index="114" node_type="writer">    cnpj VARCHAR(18) NOT NULL UNIQUE,</paragraph>
+ <paragraph index="115" node_type="writer">    nomeFantasia VARCHAR(100) NOT NULL,</paragraph>
+ <paragraph index="116" node_type="writer">    razaoSocial VARCHAR(100) NOT NULL,</paragraph>
+ <paragraph index="117" node_type="writer">    telefone VARCHAR(20) NOT NULL,</paragraph>
+ <paragraph index="118" node_type="writer">    descricao VARCHAR(500),</paragraph>
+ <paragraph index="119" node_type="writer">    categoria VARCHAR(50) NOT NULL,</paragraph>
+ <paragraph index="120" node_type="writer">    aberto BOOLEAN DEFAULT FALSE,</paragraph>
+ <paragraph index="121" node_type="writer">    id_proprietario INTEGER NOT NULL,</paragraph>
+ <paragraph index="122" node_type="writer">    id_endereco INTEGER NOT NULL UNIQUE,</paragraph>
+ <paragraph index="123" node_type="writer">    FOREIGN KEY (id_proprietario) REFERENCES proprietario(id),</paragraph>
+ <paragraph index="124" node_type="writer">    FOREIGN KEY (id_endereco) REFERENCES endereco(id)</paragraph>
+ <paragraph index="125" node_type="writer">);</paragraph>
+ <paragraph index="127" node_type="writer">CREATE TABLE produto (</paragraph>
+ <paragraph index="128" node_type="writer">    id SERIAL PRIMARY KEY,</paragraph>
+ <paragraph index="129" node_type="writer">    nome VARCHAR(100) NOT NULL,</paragraph>
+ <paragraph index="130" node_type="writer">    descricao VARCHAR(500),</paragraph>
+ <paragraph index="131" node_type="writer">    preco DECIMAL(10,2) NOT NULL,</paragraph>
+ <paragraph index="132" node_type="writer">    disponivel BOOLEAN NOT NULL,</paragraph>
+ <paragraph index="133" node_type="writer">    id_estabelecimento INTEGER NOT NULL,</paragraph>
+ <paragraph index="134" node_type="writer">    FOREIGN KEY (id_estabelecimento) REFERENCES estabelecimento(id)</paragraph>
+ <paragraph index="135" node_type="writer">);</paragraph>
+ <paragraph index="137" node_type="writer">CREATE TABLE pedido (</paragraph>
+ <paragraph index="138" node_type="writer">    id SERIAL PRIMARY KEY,</paragraph>
+ <paragraph index="139" node_type="writer">    data_hora TIMESTAMP NOT NULL,</paragraph>
+ <paragraph index="140" node_type="writer">    status VARCHAR(30) NOT NULL,</paragraph>
+ <paragraph index="141" node_type="writer">    valorTotal DECIMAL(10,2) NOT NULL,</paragraph>
+ <paragraph index="142" node_type="writer">    id_cliente INTEGER NOT NULL,</paragraph>
+ <paragraph index="143" node_type="writer">    id_estabelecimento INTEGER NOT NULL,</paragraph>
+ <paragraph index="144" node_type="writer">    FOREIGN KEY (id_cliente) REFERENCES cliente(id),</paragraph>
+ <paragraph index="145" node_type="writer">    FOREIGN KEY (id_estabelecimento) REFERENCES estabelecimento(id)</paragraph>
+ <paragraph index="146" node_type="writer">);</paragraph>
+ <paragraph index="148" node_type="writer">CREATE TABLE item_pedido (</paragraph>
+ <paragraph index="149" node_type="writer">    id SERIAL PRIMARY KEY,</paragraph>
+ <paragraph index="150" node_type="writer">    quantidade INTEGER NOT NULL,</paragraph>
+ <paragraph index="151" node_type="writer">    precoUnitario DECIMAL(10,2) NOT NULL,</paragraph>
+ <paragraph index="152" node_type="writer">    id_pedido INTEGER NOT NULL,</paragraph>
+ <paragraph index="153" node_type="writer">    id_produto INTEGER NOT NULL,</paragraph>
+ <paragraph index="154" node_type="writer">    FOREIGN KEY (id_pedido) REFERENCES pedido(id),</paragraph>
+ <paragraph index="155" node_type="writer">    FOREIGN KEY (id_produto) REFERENCES produto(id)</paragraph>
+ <paragraph index="156" node_type="writer">);</paragraph>
+</indexing>

@@ -653,7 +653,7 @@ Aplica o estilo visual compartilhado. `TipoBotao` relaciona o papel do botão à
 
 ### AtivarSenhaCliente.java
 
-Comando auxiliar para quem já tinha conta antes do login com senha. Lê a senha no terminal e executa a atualização apenas se `senha_hash IS NULL`. A operação reutiliza a conta e o ID existentes.
+Comando auxiliar para quem já tinha conta antes do login com senha. Lê a senha no terminal e executa a atualização apenas se `senha IS NULL`. A operação reutiliza a conta e o ID existentes.
 
 [Abrir AtivarSenhaCliente.java](src/main/java/Controle/AtivarSenhaCliente.java)
 
@@ -690,9 +690,9 @@ public class AtivarSenhaCliente {
                 return;
             }
 
-            String sql = "UPDATE usuario SET senha_hash = ? WHERE LOWER(TRIM(email)) = LOWER(?) AND senha_hash IS NULL";
+            String sql = "UPDATE usuario SET senha = ? WHERE LOWER(TRIM(email)) = LOWER(?) AND senha IS NULL";
             try (var conexao = conexaoBD.getConexao(); var comando = conexao.prepareStatement(sql)) {
-                comando.setString(1, Senha.proteger(senha));
+                comando.setString(1, new String(senha));
                 comando.setString(2, email.trim());
                 if (comando.executeUpdate() == 1) {
                     System.out.println("Senha ativada. O cliente já pode entrar.");
@@ -837,62 +837,9 @@ public class EstabelecimentoControle {
 }
 ```
 
-### Senha.java
-
-Gera um sal aleatório por senha, calcula o hash com PBKDF2 e guarda os dois em Base64. Para conferir, separa o sal e o hash guardados, calcula outro hash e compara os bytes. Base64 serve para representar bytes em texto.
-
-[Abrir Senha.java](src/main/java/Controle/Senha.java)
-
-
-```java
-package Controle;
-
-import java.security.GeneralSecurityException;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
-import java.util.Base64;
-import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.PBEKeySpec;
-
-final class Senha {
-
-    private static final int ITERACOES = 600_000;
-    private static final SecureRandom ALEATORIO = new SecureRandom();
-
-    private Senha() {
-    }
-
-    static String proteger(char[] senha) throws GeneralSecurityException {
-        byte[] sal = new byte[16];
-        ALEATORIO.nextBytes(sal);
-        return Base64.getEncoder().encodeToString(sal) + ":"
-                + Base64.getEncoder().encodeToString(calcular(senha, sal));
-    }
-
-    static boolean confere(char[] senha, String registro) throws GeneralSecurityException {
-        if (registro == null) {
-            return false;
-        }
-        String[] partes = registro.split(":", 2);
-        byte[] sal = Base64.getDecoder().decode(partes[0]);
-        byte[] esperado = Base64.getDecoder().decode(partes[1]);
-        return MessageDigest.isEqual(esperado, calcular(senha, sal));
-    }
-
-    private static byte[] calcular(char[] senha, byte[] sal) throws GeneralSecurityException {
-        PBEKeySpec dados = new PBEKeySpec(senha, sal, ITERACOES, 256);
-        try {
-            return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(dados).getEncoded();
-        } finally {
-            dados.clearPassword();
-        }
-    }
-}
-```
-
 ### UsuarioControle.java
 
-Recebe a interface do DAO no construtor. `cadastrarCliente` valida os dados, cria um objeto `Cliente` e manda salvar a senha protegida. `autenticar` busca o hash pelo e-mail e retorna o resultado da comparação.
+Recebe a interface do DAO no construtor. `cadastrarCliente` valida os dados, cria um objeto `Cliente` e salva a senha em texto simples. `autenticar` busca a senha pelo e-mail e compara com o valor digitado.
 
 [Abrir UsuarioControle.java](src/main/java/Controle/UsuarioControle.java)
 
@@ -917,11 +864,11 @@ public class UsuarioControle {
             throw new IllegalArgumentException("Informe uma senha.");
         }
         Cliente cliente = new Cliente(0, cpf.trim(), nome.trim(), email.trim(), telefone.trim());
-        crud.incluir(cliente, Senha.proteger(senha));
+        crud.incluir(cliente, new String(senha));
     }
 
     public boolean autenticar(String email, char[] senha) throws Exception {
-        return Senha.confere(senha, crud.buscarSenhaHash(email.trim()));
+        return new String(senha).equals(crud.buscarSenha(email.trim()));
     }
 
     private void validarCliente(String nome, String cpf, String email, String telefone) {
@@ -1491,7 +1438,7 @@ public class Usuario {
 
 ### ClienteDAO.java
 
-Implementa a interface de cliente com comandos SQL parametrizados. `incluir` salva o cadastro e lê `RETURNING id`. `buscarSenhaHash` lê só o campo usado no login. Os outros métodos consultam, atualizam e excluem clientes. Os blocos `try (...)` fecham conexão, comando e resultados.
+Implementa a interface de cliente com comandos SQL parametrizados. `incluir` salva o cadastro e lê `RETURNING id`. `buscarSenha` lê só o campo usado no login. Os outros métodos consultam, atualizam e excluem clientes. Os blocos `try (...)` fecham conexão, comando e resultados.
 
 [Abrir ClienteDAO.java](src/main/java/Persistencia/ClienteDAO.java)
 
@@ -1508,12 +1455,12 @@ import java.sql.SQLException;
 public class ClienteDAO implements IClienteCRUD {
 
     @Override
-    public void incluir(Cliente cliente, String senhaHash) throws Exception {
-        String sql = "INSERT INTO Usuario(cpf,nome,email,telefone,senha_hash) VALUES(?,?,?,?,?) RETURNING id";
+    public void incluir(Cliente cliente, String senha) throws Exception {
+        String sql = "INSERT INTO Usuario(cpf,nome,email,telefone,senha) VALUES(?,?,?,?,?) RETURNING id";
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             preencher(comando, cliente);
-            comando.setString(5, senhaHash);
+            comando.setString(5, senha);
             try (ResultSet resultado = comando.executeQuery()) {
                 resultado.next();
                 cliente.setId(resultado.getLong("id"));
@@ -1531,8 +1478,8 @@ public class ClienteDAO implements IClienteCRUD {
     }
 
     @Override
-    public String buscarSenhaHash(String email) throws SQLException {
-        String sql = "SELECT senha_hash FROM usuario WHERE LOWER(TRIM(email)) = LOWER(?)";
+    public String buscarSenha(String email) throws SQLException {
+        String sql = "SELECT senha FROM usuario WHERE LOWER(TRIM(email)) = LOWER(?)";
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             comando.setString(1, email);
@@ -1705,9 +1652,9 @@ import Model.Cliente;
 
 public interface IClienteCRUD {
 
-    void incluir(Cliente cliente, String senhaHash) throws Exception;
+    void incluir(Cliente cliente, String senha) throws Exception;
 
-    String buscarSenhaHash(String email) throws Exception;
+    String buscarSenha(String email) throws Exception;
 
     Cliente buscar(long id) throws Exception;
 
@@ -2415,7 +2362,7 @@ CREATE TABLE usuario (
     nome TEXT NOT NULL,
     email TEXT NOT NULL,
     telefone VARCHAR(30) NOT NULL,
-    senha_hash TEXT
+    senha TEXT
 );
 
 CREATE UNIQUE INDEX usuario_email_unico ON usuario (LOWER(TRIM(email)));
@@ -2453,13 +2400,13 @@ COMMIT;
 
 ### 001_senha_cliente.sql
 
-Adiciona a coluna de hash ao banco que já existia. `IF NOT EXISTS` permite executar a mesma migração mesmo se a coluna já tiver sido criada.
+Adiciona a coluna `senha` ao banco que já existia. `IF NOT EXISTS` permite executar a mesma migração mesmo se a coluna já tiver sido criada.
 
 [Abrir 001_senha_cliente.sql](src/main/resources/Model/001_senha_cliente.sql)
 
 
 ```sql
-ALTER TABLE usuario ADD COLUMN IF NOT EXISTS senha_hash TEXT;
+ALTER TABLE usuario ADD COLUMN IF NOT EXISTS senha TEXT;
 ```
 
 ### pom.xml
@@ -2547,7 +2494,7 @@ erDiagram
         text nome
         text email
         varchar telefone
-        text senha_hash
+        text senha
     }
     ESTABELECIMENTO {
         bigint id PK
@@ -2579,7 +2526,7 @@ erDiagram
 
 | Relação | Chaves | Regras |
 |---|---|---|
-| `usuario(id, cpf, nome, email, telefone, senha_hash)` | PK `id`, CPF único | E-mail único após remover espaços externos e converter para minúsculas. O hash pode ficar vazio antes da ativação de uma conta. |
+| `usuario(id, cpf, nome, email, telefone, senha)` | PK `id`, CPF único | E-mail único após remover espaços externos e converter para minúsculas. A senha pode ficar vazia antes da ativação de uma conta. |
 | `estabelecimento(id, cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto)` | PK `id`, CNPJ único | Categoria obrigatória no banco. Descrição vazia e estabelecimento fechado são os valores padrão. |
 | `pedido(id, loja, total, status, criado_em)` | PK `id` | Total não negativo. Status limitado a Recebido, Em preparo e Entregue. Novos pedidos recebem o status Recebido. |
 | `item_pedido(pedido_id, produto, quantidade, preco_unitario)` | PK composta `(pedido_id, produto)`, FK `pedido_id → pedido.id` | Quantidade positiva, preço não negativo e exclusão em cascata com o pedido. |

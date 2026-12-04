@@ -1,5 +1,19 @@
 # Histórico de alterações do RanGO
 
+## 2026-12-04
+
+- Adicionado login de estabelecimento com CNPJ e senha, senha no cadastro e comando para ativar contas antigas. O painel passou a exibir apenas a loja autenticada e omite pedidos de lojas homônimas. Validados autenticação, ativação e filtro em PostgreSQL temporário. A coluna de senha foi adicionada ao banco local Rango.
+- Corrigido no painel de estabelecimento e no formulário do NetBeans o espaçamento inválido do cabeçalho que interrompia a abertura da tela. Verificados o cálculo do layout Swing e a compilação com JDK 25.
+- Adaptado o painel de estabelecimento ao padrão de telas Swing do NetBeans, com arquivo `.form`, `initComponents` e eventos nomeados. Conferidos os componentes e eventos do formulário e a compilação com JDK 25.
+- Adicionado o painel de estabelecimento ao menu Empresa. A tela mostra se a loja está aberta ou fechada e lista pedidos com data, itens, total e status. As consultas de situação e pedidos foram verificadas em PostgreSQL temporário com duas lojas.
+- Aplicada a migração da coluna `senha` no PostgreSQL local do RanGO. Verificadas a inserção de cliente e a consulta de senha em uma transação revertida após o teste.
+- Simplificado o login de demonstração para gravar `usuario.senha` em texto simples e comparar com `String.equals`. Atualizados o esquema, a migração e a ativação de contas antigas. Compilação Maven com JDK 25 e verificação em PostgreSQL temporário passaram para cadastro, login, senha incorreta, migração repetida e ativação.
+- Os arquivos RangoBanco.pdf e RangoBanco.xml já estavam presentes no início da revisão. A seção Modelo Físico do PDF apresenta em preto as oito tabelas do PostgreSQL informadas pelo usuário. A capa, o MER e a página do modelo lógico foram preservados.
+- Apresentado o modelo lógico na notação da atividade de Banco de Dados, em texto e em PDF com chaves primárias em vermelho e estrangeiras em laranja.
+- Criado o modelo lógico do RanGO no brModelo e o SQL de referência. Conferidas as nove chaves estrangeiras do arquivo reaberto e, em PostgreSQL temporário, as restrições de perfil, integridade dos pedidos, unicidade de e-mail, total histórico e exclusão em cascata.
+- Corrigido o MER do brModelo com o vínculo de Cliente à especialização de Usuário, a senha do cliente, a porção do produto e o endereço opcional do estabelecimento. O arquivo salvo foi reaberto para conferir as alterações.
+- Adicionado guia da integração do RanGO com o PostgreSQL, com a configuração JDBC, os fluxos de persistência, as tabelas e a transação de pedidos.
+
 ## 2026-12-03
 
 - Adicionado diagrama de classes em Mermaid para documentar o domínio e as dependências dos fluxos de login, cadastro e finalização do carrinho.

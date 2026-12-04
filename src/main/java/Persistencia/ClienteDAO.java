@@ -9,12 +9,12 @@ import java.sql.SQLException;
 public class ClienteDAO implements IClienteCRUD {
 
     @Override
-    public void incluir(Cliente cliente, String senhaHash) throws Exception {
-        String sql = "INSERT INTO Usuario(cpf,nome,email,telefone,senha_hash) VALUES(?,?,?,?,?) RETURNING id";
+    public void incluir(Cliente cliente, String senha) throws Exception {
+        String sql = "INSERT INTO Usuario(cpf,nome,email,telefone,senha) VALUES(?,?,?,?,?) RETURNING id";
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             preencher(comando, cliente);
-            comando.setString(5, senhaHash);
+            comando.setString(5, senha);
             try (ResultSet resultado = comando.executeQuery()) {
                 resultado.next();
                 cliente.setId(resultado.getLong("id"));
@@ -32,8 +32,8 @@ public class ClienteDAO implements IClienteCRUD {
     }
 
     @Override
-    public String buscarSenhaHash(String email) throws SQLException {
-        String sql = "SELECT senha_hash FROM usuario WHERE LOWER(TRIM(email)) = LOWER(?)";
+    public String buscarSenha(String email) throws SQLException {
+        String sql = "SELECT senha FROM usuario WHERE LOWER(TRIM(email)) = LOWER(?)";
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             comando.setString(1, email);

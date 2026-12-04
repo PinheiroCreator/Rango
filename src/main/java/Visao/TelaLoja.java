@@ -437,7 +437,7 @@ public class TelaLoja extends javax.swing.JFrame {
     }//GEN-LAST:event_bntClienteActionPerformed
 
     private void bntEmpresa1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntEmpresa1ActionPerformed
-        Navegacao.abrirComRetorno(this, new CadastroProprietario());
+        Navegacao.abrirComRetorno(this, new LoginEstabelecimento());
     }//GEN-LAST:event_bntEmpresa1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed

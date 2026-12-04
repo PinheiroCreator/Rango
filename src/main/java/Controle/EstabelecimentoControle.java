@@ -12,9 +12,25 @@ public class EstabelecimentoControle {
 
     public void incluirEstabelecimento (String cnpj, String nomeFantasia, String razaoSocial, String telefone, String descricao, String categoria, boolean aberto) throws Exception {
 
-        validarEstabelecimento (cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto);
+        incluirEstabelecimento(cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto, null);
+    }
 
-        estabelecimentoCRUD.incluir(new Estabelecimento(0, nomeFantasia.trim(), razaoSocial.trim(), telefone.trim(), descricao == null ? "" : descricao.trim(), aberto, CategoriaEstabelecimento.valueOf(categoria.trim()), cnpj.trim()));
+    public void incluirEstabelecimento(String cnpj, String nomeFantasia, String razaoSocial,
+            String telefone, String descricao, String categoria, boolean aberto, char[] senha) throws Exception {
+        validarEstabelecimento(cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto);
+        if (senha != null && senha.length == 0) {
+            throw new IllegalArgumentException("Informe uma senha.");
+        }
+
+        estabelecimentoCRUD.incluir(new Estabelecimento(0, nomeFantasia.trim(), razaoSocial.trim(), telefone.trim(), descricao == null ? "" : descricao.trim(), aberto, CategoriaEstabelecimento.valueOf(categoria.trim()), cnpj.trim()),
+                senha == null ? null : new String(senha));
+    }
+
+    public Estabelecimento autenticar(String cnpj, char[] senha) throws Exception {
+        if (cnpj == null || cnpj.isBlank() || senha.length == 0) {
+            return null;
+        }
+        return estabelecimentoCRUD.autenticar(cnpj.trim(), new String(senha));
     }
 
     public void validarEstabelecimento (String cnpj, String nomeFantasia, String razaoSocial, String telefone, String descricao, String categoria, boolean aberto) {

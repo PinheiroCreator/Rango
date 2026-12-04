@@ -29,9 +29,9 @@ public class AtivarSenhaCliente {
                 return;
             }
 
-            String sql = "UPDATE usuario SET senha_hash = ? WHERE LOWER(TRIM(email)) = LOWER(?) AND senha_hash IS NULL";
+            String sql = "UPDATE usuario SET senha = ? WHERE LOWER(TRIM(email)) = LOWER(?) AND senha IS NULL";
             try (var conexao = conexaoBD.getConexao(); var comando = conexao.prepareStatement(sql)) {
-                comando.setString(1, Senha.proteger(senha));
+                comando.setString(1, new String(senha));
                 comando.setString(2, email.trim());
                 if (comando.executeUpdate() == 1) {
                     System.out.println("Senha ativada. O cliente já pode entrar.");

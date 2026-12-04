@@ -274,7 +274,7 @@ public final class PagCarrinho extends JFrame {
     }//GEN-LAST:event_btnSobreNosActionPerformed
 
     private void btnEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpresaActionPerformed
-        Navegacao.abrirComRetorno(this, new CadastroProprietario());
+        Navegacao.abrirComRetorno(this, new LoginEstabelecimento());
     }//GEN-LAST:event_btnEmpresaActionPerformed
 
     private void btnClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClienteActionPerformed

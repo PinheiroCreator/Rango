@@ -7,7 +7,7 @@ CREATE TABLE usuario (
     nome TEXT NOT NULL,
     email TEXT NOT NULL,
     telefone VARCHAR(30) NOT NULL,
-    senha_hash TEXT
+    senha TEXT
 );
 
 CREATE UNIQUE INDEX usuario_email_unico ON usuario (LOWER(TRIM(email)));
@@ -20,7 +20,8 @@ CREATE TABLE estabelecimento (
     telefone VARCHAR(30) NOT NULL,
     descricao TEXT NOT NULL DEFAULT '',
     categoria TEXT NOT NULL,
-    aberto BOOLEAN NOT NULL DEFAULT FALSE
+    aberto BOOLEAN NOT NULL DEFAULT FALSE,
+    senha TEXT
 );
 
 CREATE TABLE pedido (

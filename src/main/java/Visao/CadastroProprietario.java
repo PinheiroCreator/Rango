@@ -6,6 +6,7 @@ package Visao;
 
 import Controle.EstabelecimentoControle;
 import Persistencia.EstabelecimentoDAO;
+import java.util.Arrays;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import javax.swing.JOptionPane;
@@ -36,8 +37,9 @@ public class CadastroProprietario extends javax.swing.JFrame {
         jLabel4.setLabelFor(CBXCategoria);
         jLabel5.setLabelFor(TXTFTelefone);
         jLabel6.setLabelFor(TXTFCnpj);
+        rotuloSenha.setLabelFor(senha);
         for (javax.swing.JTextField campo : new javax.swing.JTextField[]{
-                TXTFCnpj, TXTFRazaoSocial, TXTFNomeFantasia, TXTFTelefone}) {
+                TXTFCnpj, TXTFRazaoSocial, TXTFNomeFantasia, TXTFTelefone, senha}) {
             EstiloRanGO.campo(campo);
         }
         pack();
@@ -76,6 +78,8 @@ public class CadastroProprietario extends javax.swing.JFrame {
         CBXCategoria = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
         TXTFCnpj = new javax.swing.JTextField();
+        rotuloSenha = new javax.swing.JLabel();
+        senha = new javax.swing.JPasswordField();
         BTNSalvarProprietario = new javax.swing.JButton();
 
         RanGo.setFont(new java.awt.Font("C059", 1, 34)); // NOI18N
@@ -183,6 +187,7 @@ public class CadastroProprietario extends javax.swing.JFrame {
         jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Cnpj:");
 
+        rotuloSenha.setText("Senha");
         BTNSalvarProprietario.setText("Salvar");
         BTNSalvarProprietario.addActionListener(this::BTNSalvarProprietarioActionPerformed);
         EstiloRanGO.botao(BTNSalvarProprietario, EstiloRanGO.TipoBotao.PRINCIPAL);
@@ -216,6 +221,10 @@ public class CadastroProprietario extends javax.swing.JFrame {
                                 .addComponent(jLabel4)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(CBXCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(rotuloSenha)
+                                .addGap(18, 18, 18)
+                                .addComponent(senha))
                             .addComponent(BTNSalvarProprietario, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -246,7 +255,11 @@ public class CadastroProprietario extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(CBXCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4))
-                .addGap(82, 82, 82)
+                .addGap(20, 20, 20)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(rotuloSenha)
+                    .addComponent(senha, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24)
                 .addComponent(BTNSalvarProprietario, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 239, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -289,6 +302,7 @@ public class CadastroProprietario extends javax.swing.JFrame {
         TXTFNomeFantasia.setText("");
         TXTFTelefone.setText("");
         CBXCategoria.setSelectedIndex(0);
+        senha.setText("");
     }
 
     private void habilitarCadastro(boolean habilitado) {
@@ -297,6 +311,7 @@ public class CadastroProprietario extends javax.swing.JFrame {
         TXTFNomeFantasia.setEnabled(habilitado);
         TXTFTelefone.setEnabled(habilitado);
         CBXCategoria.setEnabled(habilitado);
+        senha.setEnabled(habilitado);
         BTNSalvarProprietario.setEnabled(habilitado);
     }
 
@@ -320,14 +335,19 @@ public class CadastroProprietario extends javax.swing.JFrame {
         String razaoSocial = TXTFRazaoSocial.getText();
         String telefone = TXTFTelefone.getText();
         String categoria = (String) CBXCategoria.getSelectedItem();
+        char[] senhaDigitada = senha.getPassword();
 
         habilitarCadastro(false);
         new SwingWorker<Void, Void>() {
             @Override
             protected Void doInBackground() throws Exception {
-                estabelecimentoControle.incluirEstabelecimento(
-                        cnpj, nomeFantasia, razaoSocial, telefone, "", categoria, false);
-                return null;
+                try {
+                    estabelecimentoControle.incluirEstabelecimento(
+                            cnpj, nomeFantasia, razaoSocial, telefone, "", categoria, false, senhaDigitada);
+                    return null;
+                } finally {
+                    Arrays.fill(senhaDigitada, '\0');
+                }
             }
 
             @Override
@@ -363,6 +383,8 @@ public class CadastroProprietario extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BTNSalvarProprietario;
+    private javax.swing.JLabel rotuloSenha;
+    private javax.swing.JPasswordField senha;
     private javax.swing.JComboBox<String> CBXCategoria;
     private javax.swing.JLabel PaginaInicial;
     private javax.swing.JButton btnPaginaInicial;

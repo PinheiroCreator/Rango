@@ -66,10 +66,22 @@ O cliente criado pelo SQL serve para consulta. Cadastre um cliente pela interfac
 
 ### Login de cadastros anteriores
 
-Em bancos criados antes do login com senha, aplique `src/main/resources/Model/001_senha_cliente.sql` uma vez. Para atribuir uma senha a um cadastro antigo, execute no terminal, a partir da raiz do projeto e com o banco correto configurado:
+Em um banco existente, aplique `src/main/resources/Model/001_senha_cliente.sql` para adicionar a coluna `senha`. O login de demonstração guarda a senha em texto simples. Cadastros antigos, inclusive os que usavam `senha_hash`, precisam definir uma senha na nova coluna. Para ativar a senha de um cadastro antigo, execute no terminal, a partir da raiz do projeto e com o banco correto configurado:
 
 ```sh
 java -cp "target/classes:$HOME/.m2/repository/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar" Controle.AtivarSenhaCliente
 ```
 
 O comando pede o e-mail e a nova senha sem exibir a senha. Ele só atende cadastros que ainda estão sem senha.
+
+### Acesso do estabelecimento
+
+O botão **Empresa** abre o login com CNPJ e senha. O cadastro de estabelecimento já pede uma senha. Para um banco existente, aplique `src/main/resources/Model/002_senha_estabelecimento.sql` para adicionar a coluna. O acesso de demonstração armazena essa senha em texto simples.
+
+Para ativar o acesso de um estabelecimento que já existia, execute no terminal com o banco do RanGO configurado e informe o CNPJ cadastrado e a nova senha.
+
+```sh
+java -cp "target/classes:$HOME/.m2/repository/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar" Controle.AtivarSenhaEstabelecimento
+```
+
+O painel apresenta os pedidos do estabelecimento autenticado. Como o esquema do MVP grava o nome da loja no pedido, pedidos com nome de loja ambíguo entre dois cadastros não são exibidos.
