@@ -2,6 +2,7 @@ package Controle;
 
 import Persistencia.IClienteCRUD;
 import Model.Cliente;
+import Model.Endereco;
 
 public class UsuarioControle {
 
@@ -12,11 +13,17 @@ public class UsuarioControle {
     }
 
     public void cadastrarCliente(String nome, String cpf, String email, String telefone, char[] senha) throws Exception {
+        cadastrarCliente(nome, cpf, email, telefone, senha, null);
+    }
+
+    public void cadastrarCliente(String nome, String cpf, String email, String telefone,
+            char[] senha, Endereco endereco) throws Exception {
         validarCliente(nome, cpf, email, telefone);
         if (senha.length == 0) {
             throw new IllegalArgumentException("Informe uma senha.");
         }
         Cliente cliente = new Cliente(0, cpf.trim(), nome.trim(), email.trim(), telefone.trim());
+        cliente.setEndereco(endereco);
         crud.incluir(cliente, new String(senha));
     }
 

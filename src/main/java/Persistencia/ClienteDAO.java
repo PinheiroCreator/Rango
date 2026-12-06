@@ -8,16 +8,31 @@ import java.sql.SQLException;
 
 public class ClienteDAO implements IClienteCRUD {
 
+    private static final String CONSULTAR = """
+            SELECT u.id, u.cpf, u.nome, u.email, u.telefone, e.id AS endereco_id,
+                   e.rua, e.numero, e.bairro, e.cidade, e.estado, e.cep, e.complemento
+            FROM usuario u LEFT JOIN endereco e ON e.usuario_id = u.id
+            """;
+
     @Override
     public void incluir(Cliente cliente, String senha) throws Exception {
-        String sql = "INSERT INTO Usuario(cpf,nome,email,telefone,senha) VALUES(?,?,?,?,?) RETURNING id";
-        try (Connection conexao = conexaoBD.getConexao();
-             PreparedStatement comando = conexao.prepareStatement(sql)) {
-            preencher(comando, cliente);
-            comando.setString(5, senha);
-            try (ResultSet resultado = comando.executeQuery()) {
-                resultado.next();
-                cliente.setId(resultado.getLong("id"));
+        String sql = "INSERT INTO usuario(cpf,nome,email,telefone,senha) VALUES(?,?,?,?,?) RETURNING id";
+        try (Connection conexao = conexaoBD.getConexao()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement comando = conexao.prepareStatement(sql)) {
+                preencher(comando, cliente);
+                comando.setString(5, senha);
+                long id;
+                try (ResultSet resultado = comando.executeQuery()) {
+                    resultado.next();
+                    id = resultado.getLong("id");
+                }
+                EnderecoDAO.salvar(conexao, id, null, cliente.getEndereco());
+                conexao.commit();
+                cliente.setId(id);
+            } catch (SQLException erro) {
+                conexao.rollback();
+                throw erro;
             }
         } catch (SQLException erro) {
             String estado = erro.getSQLState();
@@ -45,7 +60,7 @@ public class ClienteDAO implements IClienteCRUD {
 
     @Override
     public Cliente buscarPorEmail(String email) throws SQLException {
-        String sql = "SELECT id, cpf, nome, email, telefone FROM usuario WHERE LOWER(TRIM(email)) = LOWER(?)";
+        String sql = CONSULTAR + "WHERE LOWER(TRIM(u.email)) = LOWER(?)";
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             comando.setString(1, email);
@@ -55,7 +70,7 @@ public class ClienteDAO implements IClienteCRUD {
 
     @Override
     public Cliente buscar(long id) throws SQLException {
-        String sql = "SELECT id, cpf, nome, email, telefone FROM usuario WHERE id = ?";
+        String sql = CONSULTAR + "WHERE u.id = ?";
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             comando.setLong(1, id);
@@ -66,11 +81,21 @@ public class ClienteDAO implements IClienteCRUD {
     @Override
     public boolean atualizar(Cliente cliente) throws SQLException {
         String sql = "UPDATE usuario SET cpf = ?, nome = ?, email = ?, telefone = ? WHERE id = ?";
-        try (Connection conexao = conexaoBD.getConexao();
-             PreparedStatement comando = conexao.prepareStatement(sql)) {
-            preencher(comando, cliente);
-            comando.setLong(5, cliente.getId());
-            return comando.executeUpdate() == 1;
+        try (Connection conexao = conexaoBD.getConexao()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement comando = conexao.prepareStatement(sql)) {
+                preencher(comando, cliente);
+                comando.setLong(5, cliente.getId());
+                boolean atualizado = comando.executeUpdate() == 1;
+                if (atualizado) {
+                    EnderecoDAO.salvar(conexao, cliente.getId(), null, cliente.getEndereco());
+                }
+                conexao.commit();
+                return atualizado;
+            } catch (SQLException erro) {
+                conexao.rollback();
+                throw erro;
+            }
         }
     }
 
@@ -95,8 +120,10 @@ public class ClienteDAO implements IClienteCRUD {
             if (!resultado.next()) {
                 return null;
             }
-            return new Cliente(resultado.getLong("id"), resultado.getString("cpf"), resultado.getString("nome"),
+            Cliente cliente = new Cliente(resultado.getLong("id"), resultado.getString("cpf"), resultado.getString("nome"),
                     resultado.getString("email"), resultado.getString("telefone"));
+            cliente.setEndereco(EnderecoDAO.ler(resultado));
+            return cliente;
         }
     }
 }

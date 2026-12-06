@@ -1,5 +1,26 @@
 # Histórico de alterações do RanGO
 
+## 2026-12-06
+
+- Registrado no MER de RangoBanco.pdf que o endereço é opcional nos cadastros de cliente e estabelecimento. Conferidos o modelo lógico e a correspondência do modelo físico com esquema.sql.
+- Adaptada a tela de endereço ao estilo compartilhado dos cadastros do RanGO, com cabeçalho verde, campos em duas colunas e botões padrão. Validados o build e as ações da janela no Nimbus com os cadastros de cliente e estabelecimento.
+- Simplificada a persistência do endereço com comandos INSERT e UPDATE separados e transação junto ao cadastro. Repetidos o build e os testes de integração em PostgreSQL.
+- Atualizados os modelos conceitual, lógico e físico de RangoBanco.pdf para incluir endereço. Preservada a capa e conferidos o MER reaberto no brModelo, as chaves do lógico e o SQL extraído do físico.
+- Adicionado endereço opcional aos cadastros de cliente e estabelecimento. Incluída a tabela endereco no esquema e aplicada a migração ao banco local Rango. Verificados o build e os fluxos de cadastro, consulta, atualização, falha de validação e exclusão em PostgreSQL temporário com base nova e migrada.
+- Reorganizado o MER editável no brModelo conforme a referência, com Pedido ao centro, Realiza e Recebe nas laterais e Contém acima de Item de pedido. Reaberto o arquivo no brModelo e conferidas as seis cardinalidades conceituais.
+- Atualizada a página conceitual de RangoBanco.pdf com o MER exportado do brModelo. Conferidas as seis cardinalidades e a renderização das outras sete páginas.
+- Substituído o modelo físico no PDF pelo script PostgreSQL das quatro tabelas do RanGO. Conferidos o SQL extraído do PDF e as três páginas anteriores.
+
+## 2026-12-05
+
+- Alinhada a cardinalidade entre pedido e item no MER ao SQL atual e diferenciada da regra de finalização do Java. Retiradas as cardinalidades visíveis das relações conceituais sem vínculo persistido.
+- Adicionadas ao MER e à sua página no PDF as relações conceituais de cliente e estabelecimento com pedido, com linhas tracejadas para indicar a ausência de chaves estrangeiras no SQL atual.
+- Substituída somente a página do MER em RangoBanco.pdf pelo diagrama da aplicação atual, com preservação das páginas dos modelos lógico e físico.
+- Restaurados RangoBanco.pdf e RangoBanco.xml à versão anterior à revisão, a pedido do usuário.
+- Ajustada no MER e na página conceitual do PDF a cardinalidade de Pedido para um ou mais itens, conforme a finalização no Java. Registrada no PDF a diferença para a restrição do esquema físico.
+- Atualizado o MER editável do brModelo com as quatro entidades do esquema atual e o vínculo entre pedido e item. O diagrama reaberto foi exportado para a página conceitual do PDF.
+- Alinhados os modelos conceitual, lógico e físico de RangoBanco.pdf e RangoBanco.xml às quatro tabelas usadas pelo Java. Preservada a capa do PDF e conferido o SQL dos dois documentos com esquema.sql.
+
 ## 2026-12-04
 
 - A Pizzaria Saturno passou a aparecer como Aberto no cartão da lista de restaurantes, com a indicação verde no Java e no formulário.

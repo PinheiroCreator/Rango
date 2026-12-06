@@ -4,6 +4,8 @@
  */
 package Visao;
 
+import Model.Endereco;
+
 import Controle.EstabelecimentoControle;
 import Persistencia.EstabelecimentoDAO;
 import java.util.Arrays;
@@ -17,6 +19,8 @@ import javax.swing.SwingWorker;
  * @author pinheirocreator
  */
 public class CadastroProprietario extends javax.swing.JFrame {
+
+    private Endereco endereco;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroProprietario.class.getName());
 
@@ -335,6 +339,11 @@ public class CadastroProprietario extends javax.swing.JFrame {
         String razaoSocial = TXTFRazaoSocial.getText();
         String telefone = TXTFTelefone.getText();
         String categoria = (String) CBXCategoria.getSelectedItem();
+        EnderecoCadastro.Resultado selecao = EnderecoCadastro.solicitar(this, endereco);
+        if (!selecao.continuar()) {
+            return;
+        }
+        endereco = selecao.endereco();
         char[] senhaDigitada = senha.getPassword();
 
         habilitarCadastro(false);
@@ -343,7 +352,7 @@ public class CadastroProprietario extends javax.swing.JFrame {
             protected Void doInBackground() throws Exception {
                 try {
                     estabelecimentoControle.incluirEstabelecimento(
-                            cnpj, nomeFantasia, razaoSocial, telefone, "", categoria, false, senhaDigitada);
+                            cnpj, nomeFantasia, razaoSocial, telefone, "", categoria, false, senhaDigitada, selecao.endereco());
                     return null;
                 } finally {
                     Arrays.fill(senhaDigitada, '\0');
@@ -355,6 +364,7 @@ public class CadastroProprietario extends javax.swing.JFrame {
                 try {
                     get();
                     limparTela();
+                    endereco = null;
                     JOptionPane.showMessageDialog(rootPane, "Estabelecimento cadastrado com sucesso!");
                 } catch (InterruptedException erro) {
                     Thread.currentThread().interrupt();

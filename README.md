@@ -64,6 +64,12 @@ psql -d rango -v ON_ERROR_STOP=1 -f src/main/resources/Model/demonstracao.sql
 
 O cliente criado pelo SQL serve para consulta. Cadastre um cliente pela interface para demonstrar login com senha, ou ative a senha do cliente de exemplo pelo procedimento abaixo. O [guia de apresentação](GUIA_APRESENTACAO.md#modelagem-de-dados-do-mvp-entregue) contém o DER, o modelo lógico e o roteiro de demonstração.
 
+### Endereço dos cadastros
+
+Clientes e estabelecimentos podem salvar um endereço no cadastro. Para atualizar uma base existente,
+aplique `src/main/resources/Model/003_endereco.sql` no banco do RanGO antes de iniciar a nova versão.
+Bases novas recebem a tabela pelo `esquema.sql`.
+
 ### Login de cadastros anteriores
 
 Em um banco existente, aplique `src/main/resources/Model/001_senha_cliente.sql` para adicionar a coluna `senha`. O login de demonstração guarda a senha em texto simples. Cadastros antigos, inclusive os que usavam `senha_hash`, precisam definir uma senha na nova coluna. Para ativar a senha de um cadastro antigo, execute no terminal, a partir da raiz do projeto e com o banco correto configurado:

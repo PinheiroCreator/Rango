@@ -9,6 +9,13 @@ import java.sql.ResultSet;
 
 public class EstabelecimentoDAO implements IEstabelecimentoCRUD {
 
+    private static final String CONSULTAR = """
+            SELECT loja.id, loja.cnpj, loja.nomeFantasia, loja.razaoSocial, loja.telefone,
+                   loja.descricao, loja.categoria, loja.aberto, e.id AS endereco_id,
+                   e.rua, e.numero, e.bairro, e.cidade, e.estado, e.cep, e.complemento
+            FROM estabelecimento loja LEFT JOIN endereco e ON e.estabelecimento_id = loja.id
+            """;
+
     @Override
     public void incluir(Estabelecimento estabelecimento) throws Exception {
         incluir(estabelecimento, null);
@@ -20,13 +27,22 @@ public class EstabelecimentoDAO implements IEstabelecimentoCRUD {
                 INSERT INTO estabelecimento(cnpj,nomeFantasia,razaoSocial,telefone,descricao,categoria,aberto,senha)
                 VALUES(?,?,?,?,?,?,?,?) RETURNING id
                 """;
-        try (Connection conexao = conexaoBD.getConexao();
-             PreparedStatement comando = conexao.prepareStatement(sql)) {
-            preencher(comando, estabelecimento);
-            comando.setString(8, senha);
-            try (ResultSet resultado = comando.executeQuery()) {
-                resultado.next();
-                estabelecimento.setId(resultado.getLong("id"));
+        try (Connection conexao = conexaoBD.getConexao()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement comando = conexao.prepareStatement(sql)) {
+                preencher(comando, estabelecimento);
+                comando.setString(8, senha);
+                long id;
+                try (ResultSet resultado = comando.executeQuery()) {
+                    resultado.next();
+                    id = resultado.getLong("id");
+                }
+                EnderecoDAO.salvar(conexao, null, id, estabelecimento.getEndereco());
+                conexao.commit();
+                estabelecimento.setId(id);
+            } catch (SQLException erro) {
+                conexao.rollback();
+                throw erro;
             }
         } catch (SQLException erro) {
             throw new Exception("Falha ao salvar o cadastro no banco de dados.", erro);
@@ -35,10 +51,7 @@ public class EstabelecimentoDAO implements IEstabelecimentoCRUD {
 
     @Override
     public Estabelecimento buscar(long id) throws SQLException {
-        String sql = """
-                SELECT id, cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto
-                FROM estabelecimento WHERE id = ?
-                """;
+        String sql = CONSULTAR + "WHERE loja.id = ?";
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             comando.setLong(1, id);
@@ -48,10 +61,7 @@ public class EstabelecimentoDAO implements IEstabelecimentoCRUD {
 
     @Override
     public Estabelecimento autenticar(String cnpj, String senha) throws SQLException {
-        String sql = """
-                SELECT id, cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto
-                FROM estabelecimento WHERE cnpj = ? AND senha = ?
-                """;
+        String sql = CONSULTAR + "WHERE loja.cnpj = ? AND loja.senha = ?";
         try (Connection conexao = conexaoBD.getConexao();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             comando.setString(1, cnpj);
@@ -75,10 +85,12 @@ public class EstabelecimentoDAO implements IEstabelecimentoCRUD {
             if (!resultado.next()) {
                 return null;
             }
-            return new Estabelecimento(resultado.getLong("id"), resultado.getString("nomeFantasia"),
+            Estabelecimento estabelecimento = new Estabelecimento(resultado.getLong("id"), resultado.getString("nomeFantasia"),
                     resultado.getString("razaoSocial"), resultado.getString("telefone"),
                     resultado.getString("descricao"), resultado.getBoolean("aberto"),
                     CategoriaEstabelecimento.valueOf(resultado.getString("categoria")), resultado.getString("cnpj"));
+            estabelecimento.setEndereco(EnderecoDAO.ler(resultado));
+            return estabelecimento;
         }
     }
 
@@ -88,11 +100,21 @@ public class EstabelecimentoDAO implements IEstabelecimentoCRUD {
                 UPDATE estabelecimento SET cnpj = ?, nomeFantasia = ?, razaoSocial = ?, telefone = ?,
                     descricao = ?, categoria = ?, aberto = ? WHERE id = ?
                 """;
-        try (Connection conexao = conexaoBD.getConexao();
-             PreparedStatement comando = conexao.prepareStatement(sql)) {
-            preencher(comando, estabelecimento);
-            comando.setLong(8, estabelecimento.getId());
-            return comando.executeUpdate() == 1;
+        try (Connection conexao = conexaoBD.getConexao()) {
+            conexao.setAutoCommit(false);
+            try (PreparedStatement comando = conexao.prepareStatement(sql)) {
+                preencher(comando, estabelecimento);
+                comando.setLong(8, estabelecimento.getId());
+                boolean atualizado = comando.executeUpdate() == 1;
+                if (atualizado) {
+                    EnderecoDAO.salvar(conexao, null, estabelecimento.getId(), estabelecimento.getEndereco());
+                }
+                conexao.commit();
+                return atualizado;
+            } catch (SQLException erro) {
+                conexao.rollback();
+                throw erro;
+            }
         }
     }
 

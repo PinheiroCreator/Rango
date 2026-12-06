@@ -2,6 +2,7 @@ package Visao;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagLayout;
@@ -118,6 +119,12 @@ final class EstiloRanGO {
     }
 
     static JPanel formulario(JFrame janela, String titulo, String orientacao) {
+        janela.setTitle(titulo + " | RanGO");
+        janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        return formulario(janela.getContentPane(), titulo, orientacao);
+    }
+
+    static JPanel formulario(Container conteudo, String titulo, String orientacao) {
         JPanel topo = new JPanel(new BorderLayout());
         topo.setBorder(BorderFactory.createEmptyBorder(14, 24, 14, 24));
         JLabel marca = new JLabel("RanGO");
@@ -148,10 +155,8 @@ final class EstiloRanGO {
         corpo.setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
         corpo.add(cartao);
 
-        janela.setTitle(titulo + " | RanGO");
-        janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        janela.add(topo, BorderLayout.NORTH);
-        janela.add(corpo, BorderLayout.CENTER);
+        conteudo.add(topo, BorderLayout.NORTH);
+        conteudo.add(corpo, BorderLayout.CENTER);
         return cartao;
     }
 

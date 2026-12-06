@@ -3,6 +3,7 @@ package Controle;
 import Model.CategoriaEstabelecimento;
 import Persistencia.IEstabelecimentoCRUD;
 import Model.Estabelecimento;
+import Model.Endereco;
 
 public class EstabelecimentoControle {
 
@@ -17,13 +18,22 @@ public class EstabelecimentoControle {
 
     public void incluirEstabelecimento(String cnpj, String nomeFantasia, String razaoSocial,
             String telefone, String descricao, String categoria, boolean aberto, char[] senha) throws Exception {
+        incluirEstabelecimento(cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto, senha, null);
+    }
+
+    public void incluirEstabelecimento(String cnpj, String nomeFantasia, String razaoSocial,
+            String telefone, String descricao, String categoria, boolean aberto, char[] senha,
+            Endereco endereco) throws Exception {
         validarEstabelecimento(cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto);
         if (senha != null && senha.length == 0) {
             throw new IllegalArgumentException("Informe uma senha.");
         }
 
-        estabelecimentoCRUD.incluir(new Estabelecimento(0, nomeFantasia.trim(), razaoSocial.trim(), telefone.trim(), descricao == null ? "" : descricao.trim(), aberto, CategoriaEstabelecimento.valueOf(categoria.trim()), cnpj.trim()),
-                senha == null ? null : new String(senha));
+        Estabelecimento estabelecimento = new Estabelecimento(0, nomeFantasia.trim(), razaoSocial.trim(),
+                telefone.trim(), descricao == null ? "" : descricao.trim(), aberto,
+                CategoriaEstabelecimento.valueOf(categoria.trim()), cnpj.trim());
+        estabelecimento.setEndereco(endereco);
+        estabelecimentoCRUD.incluir(estabelecimento, senha == null ? null : new String(senha));
     }
 
     public Estabelecimento autenticar(String cnpj, char[] senha) throws Exception {

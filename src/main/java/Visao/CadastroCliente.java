@@ -4,6 +4,8 @@
  */
 package Visao;
 
+import Model.Endereco;
+
 import Controle.UsuarioControle;
 import Persistencia.ClienteDAO;
 import java.util.concurrent.ExecutionException;
@@ -14,6 +16,8 @@ import javax.swing.*;
  * @author arthur
  */
 public class CadastroCliente extends javax.swing.JFrame {
+
+    private Endereco endereco;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroCliente.class.getName());
 
@@ -79,6 +83,11 @@ public class CadastroCliente extends javax.swing.JFrame {
         String cpfCliente = cpf.getText();
         String emailCliente = email.getText();
         String telefoneCliente = telefone.getText();
+        EnderecoCadastro.Resultado selecao = EnderecoCadastro.solicitar(this, endereco);
+        if (!selecao.continuar()) {
+            return;
+        }
+        endereco = selecao.endereco();
         char[] senhaCliente = senha.getPassword();
         senha.setText("");
         habilitarCampos(false);
@@ -87,7 +96,7 @@ public class CadastroCliente extends javax.swing.JFrame {
             @Override
             protected Void doInBackground() throws Exception {
                 try {
-                    controle.cadastrarCliente(nomeCliente, cpfCliente, emailCliente, telefoneCliente, senhaCliente);
+                    controle.cadastrarCliente(nomeCliente, cpfCliente, emailCliente, telefoneCliente, senhaCliente, selecao.endereco());
                     return null;
                 } finally {
                     java.util.Arrays.fill(senhaCliente, '\0');

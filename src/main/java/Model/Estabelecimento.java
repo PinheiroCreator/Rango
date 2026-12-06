@@ -3,6 +3,7 @@ package Model;
 public class Estabelecimento {
 
     private long id;
+    private Endereco endereco;
     private String cnpj;
     private String nomeFantasia;
     private String razaoSocial;
@@ -10,6 +11,14 @@ public class Estabelecimento {
     private String descricao;
     private boolean aberto;
     private CategoriaEstabelecimento categoria;
+
+    public Endereco getEndereco() {
+        return endereco;
+    }
+
+    public void setEndereco(Endereco endereco) {
+        this.endereco = endereco;
+    }
 
     public long getId() {
         return id;
