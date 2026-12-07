@@ -23,10 +23,10 @@
         <mxCell id="cadastros-heading-1" value="Controle" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#344b63;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="140" y="440" width="180" height="40" />
         </mxCell>
-        <mxCell id="UsuarioControle" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;UsuarioControle&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a16b24;padding:6px 8px;text-align:left&quot;&gt;+cadastrarCliente(nome, cpf, email, telefone, senha)&lt;br&gt;+autenticar(email, senha) boolean&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#a16b24" vertex="1" parent="1">
+        <mxCell id="UsuarioControle" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;UsuarioControle&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a16b24;padding:6px 8px;text-align:left&quot;&gt;+cadastrarCliente(nome, cpf, email, telefone,&lt;br&gt;senha: char[], endereco: Endereco): void&lt;br&gt;+autenticar(email: String, senha: char[]): boolean&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#a16b24" vertex="1" parent="1">
           <mxGeometry as="geometry" x="400" y="440" width="340" height="160" />
         </mxCell>
-        <mxCell id="EstabelecimentoControle" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;EstabelecimentoControle&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a16b24;padding:6px 8px;text-align:left&quot;&gt;+incluirEstabelecimento(cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto)&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#a16b24" vertex="1" parent="1">
+        <mxCell id="EstabelecimentoControle" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;EstabelecimentoControle&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a16b24;padding:6px 8px;text-align:left&quot;&gt;+incluirEstabelecimento(cnpj, nomeFantasia,&lt;br&gt;razaoSocial, telefone, descricao, categoria,&lt;br&gt;aberto, senha: char[], endereco: Endereco): void&lt;br&gt;+autenticar(cnpj: String, senha: char[]):&lt;br&gt;Estabelecimento&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#a16b24" vertex="1" parent="1">
           <mxGeometry as="geometry" x="1480" y="440" width="340" height="160" />
         </mxCell>
         <mxCell id="cadastros-heading-2" value="Persistência" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#344b63;" vertex="1" parent="1">
@@ -47,7 +47,7 @@
         <mxCell id="cadastros-heading-3" value="Model" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#344b63;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="140" y="1000" width="180" height="40" />
         </mxCell>
-        <mxCell id="Cliente" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #48805c;padding:6px 8px;text-align:left&quot;&gt;-String endereco&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
+        <mxCell id="Cliente" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
           <mxGeometry as="geometry" x="400" y="1000" width="340" height="220" />
         </mxCell>
         <mxCell id="Usuario" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Usuario&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #48805c;padding:6px 8px;text-align:left&quot;&gt;-long id&lt;br&gt;-String cpf&lt;br&gt;-String nome&lt;br&gt;-String email&lt;br&gt;-String telefone&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
@@ -67,6 +67,15 @@
         </mxCell>
         <mxCell id="conexaoBD" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;conexaoBD&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #7c5ca0;padding:6px 8px;text-align:left&quot;&gt;+getConexao() Connection&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#7c5ca0" vertex="1" parent="1">
           <mxGeometry as="geometry" x="400" y="1400" width="340" height="80" />
+        </mxCell>
+        <mxCell id="Endereco" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Endereco&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #48805c;padding:6px 8px;text-align:left&quot;&gt;-long id&lt;br&gt;-String rua&lt;br&gt;-String numero&lt;br&gt;-String bairro&lt;br&gt;-String cidade&lt;br&gt;-String estado&lt;br&gt;-String cep&lt;br&gt;-String complemento&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2020" y="1400" width="340" height="220" />
+        </mxCell>
+        <mxCell id="LoginEstabelecimento" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;LoginEstabelecimento&lt;/b&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#4477a4" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2020" y="240" width="340" height="60" />
+        </mxCell>
+        <mxCell id="PainelEstabelecimento" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;PainelEstabelecimento&lt;/b&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#4477a4" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2560" y="240" width="340" height="60" />
         </mxCell>
         <mxCell id="relation-0" value="" edge="1" parent="1" source="Cliente" target="Usuario" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=block;endFill=0;exitX=1;exitY=0.09090909090909091;entryX=0;entryY=0.09090909090909091;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1">
@@ -262,6 +271,44 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="relation-31-multiplicity" vertex="1" connectable="0" parent="relation-31" value="1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Cliente-Endereco" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0;entryY=0.25;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="Cliente" target="Endereco">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="570" y="1320" />
+              <mxPoint x="1940" y="1320" />
+              <mxPoint x="1940" y="1455" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Cliente-Endereco-multiplicity" vertex="1" connectable="0" parent="Cliente-Endereco" value="0..1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Estabelecimento-Endereco" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="Estabelecimento" target="Endereco">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Estabelecimento-Endereco-multiplicity" vertex="1" connectable="0" parent="Estabelecimento-Endereco" value="0..1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LoginEstabelecimento-PainelEstabelecimento" value="abre após autenticar" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="LoginEstabelecimento" target="PainelEstabelecimento">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="LoginEstabelecimento-EstabelecimentoControle" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="LoginEstabelecimento" target="EstabelecimentoControle">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2190" y="370" />
+              <mxPoint x="1650" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LoginEstabelecimento-EstabelecimentoControle-multiplicity" vertex="1" connectable="0" parent="LoginEstabelecimento-EstabelecimentoControle" value="1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
           <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -487,7 +534,7 @@
         <mxCell id="dominio-heading-0" value="Usuários e estabelecimentos" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#344b63;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="140" y="240" width="180" height="40" />
         </mxCell>
-        <mxCell id="Cliente" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #48805c;padding:6px 8px;text-align:left&quot;&gt;-String endereco&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
+        <mxCell id="Cliente" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
           <mxGeometry as="geometry" x="400" y="240" width="340" height="220" />
         </mxCell>
         <mxCell id="Usuario" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Usuario&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #48805c;padding:6px 8px;text-align:left&quot;&gt;-long id&lt;br&gt;-String cpf&lt;br&gt;-String nome&lt;br&gt;-String email&lt;br&gt;-String telefone&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
@@ -600,6 +647,28 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="Cliente-Endereco" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="Cliente" target="Endereco">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Cliente-Endereco-multiplicity" vertex="1" connectable="0" parent="Cliente-Endereco" value="0..1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Estabelecimento-Endereco" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=1;entryY=0.25;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="Estabelecimento" target="Endereco">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2190" y="560" />
+              <mxPoint x="820" y="560" />
+              <mxPoint x="820" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Estabelecimento-Endereco-multiplicity" vertex="1" connectable="0" parent="Estabelecimento-Endereco" value="0..1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -632,11 +701,11 @@
         <mxCell id="PagCarrinho" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;PagCarrinho&lt;/b&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#4477a4" vertex="1" parent="1">
           <mxGeometry as="geometry" x="680" y="660" width="340" height="60" />
         </mxCell>
-        <mxCell id="UsuarioControle" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;UsuarioControle&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a16b24;padding:6px 8px;text-align:left&quot;&gt;+cadastrarCliente(nome, cpf, email, telefone, senha)&lt;br&gt;+autenticar(email, senha) boolean&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#a16b24" vertex="1" parent="1">
+        <mxCell id="UsuarioControle" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;UsuarioControle&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a16b24;padding:6px 8px;text-align:left&quot;&gt;+cadastrarCliente(nome, cpf, email, telefone,&lt;br&gt;senha: char[], endereco: Endereco): void&lt;br&gt;+autenticar(email: String, senha: char[]): boolean&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#a16b24" vertex="1" parent="1">
           <mxGeometry as="geometry" x="1240" y="220" width="340" height="100" />
         </mxCell>
-        <mxCell id="EstabelecimentoControle" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;EstabelecimentoControle&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a16b24;padding:6px 8px;text-align:left&quot;&gt;+incluirEstabelecimento(cnpj, nomeFantasia, razaoSocial, telefone, descricao, categoria, aberto)&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#a16b24" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1760" y="220" width="340" height="100" />
+        <mxCell id="EstabelecimentoControle" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;EstabelecimentoControle&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a16b24;padding:6px 8px;text-align:left&quot;&gt;+incluirEstabelecimento(cnpj, nomeFantasia,&lt;br&gt;razaoSocial, telefone, descricao, categoria,&lt;br&gt;aberto, senha: char[], endereco: Endereco): void&lt;br&gt;+autenticar(cnpj: String, senha: char[]):&lt;br&gt;Estabelecimento&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#a16b24" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1760" y="220" width="340" height="140" />
         </mxCell>
         <mxCell id="CarrinhoControle" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;CarrinhoControle&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a16b24;padding:6px 8px;text-align:left&quot;&gt;+adicionar(Produto produto)&lt;br&gt;+diminuir(Produto produto)&lt;br&gt;+remover(Produto produto)&lt;br&gt;+getTotal() BigDecimal&lt;br&gt;+finalizar() Pedido&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#a16b24" vertex="1" parent="1">
           <mxGeometry as="geometry" x="1240" y="420" width="340" height="160" />
@@ -644,7 +713,7 @@
         <mxCell id="Usuario" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Usuario&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #48805c;padding:6px 8px;text-align:left&quot;&gt;-long id&lt;br&gt;-String cpf&lt;br&gt;-String nome&lt;br&gt;-String email&lt;br&gt;-String telefone&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
           <mxGeometry as="geometry" x="1240" y="880" width="340" height="160" />
         </mxCell>
-        <mxCell id="Cliente" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #48805c;padding:6px 8px;text-align:left&quot;&gt;-String endereco&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
+        <mxCell id="Cliente" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
           <mxGeometry as="geometry" x="1760" y="880" width="340" height="160" />
         </mxCell>
         <mxCell id="Proprietario" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;Proprietario&lt;/b&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#48805c" vertex="1" parent="1">
@@ -688,6 +757,12 @@
         </mxCell>
         <mxCell id="conexaoBD" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;conexaoBD&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #7c5ca0;padding:6px 8px;text-align:left&quot;&gt;+getConexao() Connection&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#7c5ca0" vertex="1" parent="1">
           <mxGeometry as="geometry" x="680" y="1800" width="340" height="80" />
+        </mxCell>
+        <mxCell id="LoginEstabelecimento" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;LoginEstabelecimento&lt;/b&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#4477a4" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="800" width="340" height="60" />
+        </mxCell>
+        <mxCell id="PainelEstabelecimento" value="&lt;div style=&quot;text-align:center;padding:7px&quot;&gt;&lt;b&gt;PainelEstabelecimento&lt;/b&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;spacing=0;verticalAlign=top;fillColor=#ffffff;fontColor=#17283a;strokeColor=#4477a4" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="940" width="340" height="60" />
         </mxCell>
         <mxCell id="relation-0" value="" edge="1" parent="1" source="Cliente" target="Usuario" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=block;endFill=0;exitX=0;exitY=0.125;entryX=1;entryY=0.125;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1">
@@ -1073,6 +1148,52 @@
         <mxCell id="relation-34-multiplicity" vertex="1" connectable="0" parent="relation-34" value="1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
           <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
             <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Cliente-Endereco" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="Cliente" target="Endereco">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Cliente-Endereco-multiplicity" vertex="1" connectable="0" parent="Cliente-Endereco" value="0..1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Estabelecimento-Endereco" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=0.8;exitY=0;entryX=0;entryY=0.75;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="Estabelecimento" target="Endereco">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1512" y="1430" />
+              <mxPoint x="1670" y="1430" />
+              <mxPoint x="1670" y="1305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Estabelecimento-Endereco-multiplicity" vertex="1" connectable="0" parent="Estabelecimento-Endereco" value="0..1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LoginEstabelecimento-PainelEstabelecimento" value="abre após autenticar" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="LoginEstabelecimento" target="PainelEstabelecimento">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="LoginEstabelecimento-EstabelecimentoControle" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="LoginEstabelecimento" target="EstabelecimentoControle">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2180" y="830" />
+              <mxPoint x="2180" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LoginEstabelecimento-EstabelecimentoControle-multiplicity" vertex="1" connectable="0" parent="LoginEstabelecimento-EstabelecimentoControle" value="1" style="edgeLabel;html=1;fontSize=13;fontStyle=1;fontColor=#17283a;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" x="0.95" y="-14" relative="1">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PagInicial-LoginEstabelecimento" value="abre" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#526477;labelBackgroundColor=#ffffff;fontSize=11;endArrow=open;endFill=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="PagInicial" target="LoginEstabelecimento">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="90" y="250" />
+              <mxPoint x="90" y="830" />
+            </Array>
           </mxGeometry>
         </mxCell>
       </root>

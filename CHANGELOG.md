@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Atualizado o diagrama de classes editável do Draw.io com endereços opcionais, assinaturas de cadastro e login de estabelecimento. Conferidas as referências das conexões e as multiplicidades no XML.
 - Registrado no MER de RangoBanco.pdf que o endereço é opcional nos cadastros de cliente e estabelecimento. Conferidos o modelo lógico e a correspondência do modelo físico com esquema.sql.
 - Adaptada a tela de endereço ao estilo compartilhado dos cadastros do RanGO, com cabeçalho verde, campos em duas colunas e botões padrão. Validados o build e as ações da janela no Nimbus com os cadastros de cliente e estabelecimento.
 - Simplificada a persistência do endereço com comandos INSERT e UPDATE separados e transação junto ao cadastro. Repetidos o build e os testes de integração em PostgreSQL.
